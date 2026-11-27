@@ -412,6 +412,26 @@
       .hero__stat + .hero__stat { padding-left: 1rem; }
       .hero__stat dd { font-size: 1.4rem; }
     }
+    /* Critical Lounge：ヒーローは深い青の帯に白抜き */
+    .hero { background: var(--cl-band); }
+    .hero__plane-a { background: var(--cl-band-2); }
+    .hero__plane-b { background: color-mix(in srgb, var(--lg-ink) 45%, var(--cl-band)); }
+    .hero__eyebrow { color: var(--cl-on); }
+    .hero__eyebrow::after { background: rgb(169 198 238 / 55%); }
+    .hero__wordmark { color: #FFFFFF; }
+    .hero__wordmark span:last-child { color: var(--cl-on); }
+    .hero__jp { color: #FFFFFF; }
+    .hero__lede { color: rgb(255 255 255 / 82%); }
+    .hero__lede em { color: var(--cl-on); }
+    .hero__lede a { color: #FFFFFF; }
+    .hero__search input[type="search"] { border-color: transparent; }
+    .hero__search button { color: var(--lg-ink); background: var(--cl-on); border-color: var(--cl-on); }
+    .hero__search button:hover { color: var(--lg-ink); background: #FFFFFF; border-color: #FFFFFF; }
+    .hero__stats { border-top-color: rgb(255 255 255 / 22%); }
+    .hero__stat + .hero__stat { border-left-color: rgb(255 255 255 / 22%); }
+    .hero__stat dt { color: rgb(255 255 255 / 62%); }
+    .hero__stat dd { color: #FFFFFF; }
+    .hero__stat dd small { color: rgb(255 255 255 / 75%); }
   </style>
 </head>
 

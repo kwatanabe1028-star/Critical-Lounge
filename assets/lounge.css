@@ -9,9 +9,9 @@
    -------------------------------------------------------------------------- */
 :root {
   /* 地・面 ------------------------------------------------------------- */
-  --lg-paper:      #F2F4F7;   /* ページ地。青みの白（Critical Lounge） */
-  --lg-paper2:     #E7EBF1;   /* 一段沈めた面。セクション帯 */
-  --lg-beige:      #C8D0DC;   /* 旧地色。いまは区切り・色面のアクセント */
+  --lg-paper:      #E8EEF6;   /* ページ地。青みの白（Critical Lounge） */
+  --lg-paper2:     #DAE4F0;   /* 一段沈めた面。セクション帯 */
+  --lg-beige:      #B5C6DC;   /* 旧地色。いまは区切り・色面のアクセント */
   --lg-white:      #FFFFFF;
 
   /* 主色（既存配色を踏襲） --------------------------------------------- */
@@ -27,8 +27,8 @@
   --lg-text:       #1F2A3A;
   --lg-text-sub:   #5D6A7C;
   --lg-text-faint: #8A96A7;
-  --lg-line:       #D3DAE4;   /* 罫線 */
-  --lg-line-soft:  #E3E8EF;
+  --lg-line:       #C5D2E3;   /* 罫線 */
+  --lg-line-soft:  #D9E2EE;
 
   /* 書体 --------------------------------------------------------------- */
   --lg-mincho: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
@@ -852,3 +852,54 @@ input[type="number"].lg-input {
   .lg-panel, .lg-card { box-shadow: none; border-color: #ccc; }
   .lg-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* --------------------------------------------------------------------------
+   Critical Lounge の配色：深い青を地に、文字は白抜き（形は Clinical と同じ）
+   -------------------------------------------------------------------------- */
+:root {
+  --cl-band:      #1A4178;   /* 白抜きの帯（入口のヒーロー・ページ見出し） */
+  --cl-band-2:    #24538F;   /* 帯の中の色面 */
+  --cl-bar:       #17396A;   /* 目次の帯 */
+  --cl-on:        #A9C6EE;   /* 青の上に置く淡い青（差し色・キッカー） */
+}
+/* ヘッダー：紺地に白 */
+.lg-header { background: color-mix(in srgb, var(--lg-ink) 96%, transparent); border-bottom-color: rgb(255 255 255 / 10%); }
+.lg-header .lg-logo { color: #FFFFFF; }
+.lg-header .lg-logo:hover { color: var(--cl-on); }
+.lg-header .lg-logo__mark { background: var(--cl-on); }
+.lg-header__nav a { color: rgb(255 255 255 / 78%); }
+.lg-header__nav a:hover { color: #FFFFFF; }
+.lg-header__nav a::after { background: var(--cl-on); }
+/* 目次の帯：一段明るい青に白 */
+body .tocbar { background: color-mix(in srgb, var(--cl-bar) 97%, transparent); border-bottom-color: rgb(255 255 255 / 10%); }
+body .tocbar__btn { color: #FFFFFF; border-right-color: rgb(255 255 255 / 16%); }
+body .tocbar__chips span { color: rgb(255 255 255 / 86%); }
+body .tocbar__chips a:hover span { background: rgb(255 255 255 / 12%); }
+body .tocbar__chips a.is-cur span { color: var(--lg-ink); background: #FFFFFF; }
+body .tocbar a:focus-visible, body .tocbar__btn:focus-visible { outline-color: #FFFFFF; }
+/* ページ見出し（パンくず〜導入文）：青の帯に白抜き。幅いっぱいに敷く */
+main .lg-crumb, .lg-pagehead { border-image: conic-gradient(var(--cl-band) 0 0) fill 0 / / 0 100vmax; }
+main .lg-crumb { padding-top: 14px; }
+.lg-pagehead { margin-bottom: 36px; }
+main .lg-crumb, main .lg-crumb a { color: rgb(255 255 255 / 72%); }
+main .lg-crumb li + li::before { color: rgb(255 255 255 / 35%); }
+main .lg-crumb a:hover { color: #FFFFFF; }
+main .lg-crumb [aria-current="page"] { color: #FFFFFF; }
+.lg-pagehead__en { color: var(--cl-on); }
+.lg-pagehead__ttl { color: #FFFFFF; }
+.lg-pagehead__sub { color: rgb(255 255 255 / 82%); }
+.lg-pagehead__rule { background: var(--cl-on); }
+/* 姉妹サイトへの切り替えボタン：行き先の Clinical の色（深緑に白抜き） */
+.lg-header__nav a.lg-sister {
+  display: inline-flex; align-items: center; gap: .5em;
+  padding: .5em 1.1em .5em .95em;
+  font-weight: 700; letter-spacing: .08em;
+  color: #FFFFFF; background: #286858;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 24%);
+  transition: background var(--lg-ease), box-shadow var(--lg-ease);
+}
+.lg-header__nav a.lg-sister::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: #F5F3EC; }
+.lg-header__nav a.lg-sister::after { display: none; }
+.lg-header__nav a.lg-sister:hover { color: #FFFFFF; background: #1C3530; box-shadow: 0 4px 16px rgb(0 0 0 / 32%); }
