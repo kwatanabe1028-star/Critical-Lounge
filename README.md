@@ -19,12 +19,12 @@ curl -s https://kwatanabe1028-star.github.io/Critical-Lounge/portal/desks.json |
 
 | ファイル | 違い |
 |---|---|
-| `assets/lounge.css` | 色トークンだけを深い青に差し替え（変数名は `--lg-green` などのまま。値が青） |
+| `assets/lounge.css` | ① 色トークンの値を青系に差し替え（変数名は `--lg-green` などのまま。値が青）② 末尾の「Critical Lounge の配色」ブロックで、ヘッダー（紺）・固定の目次（青）・パンくずとページの見出し（画面の端まで青の帯）を白抜きの文字にする ③ 姉妹サイトへのボタン（`.lg-sister`）は行き先の Clinical の緑に白抜き |
 | `assets/lounge.js` | ロゴ・パンくず・フッターの名前、フッターのリンク、ヘッダーの姉妹サイトへのリンク（`a.lg-sister`。Clinical 側にも同じ形で Critical へのリンクがある） |
 | `assets/tocbar.css` | 影の色だけ |
-| `portal/index.html` | 題・説明文・検索の例 |
+| `portal/index.html` | 題・説明文・検索の例、入口の大きな見出しの帯を青にして白抜き（入口の見た目はこのファイルの中に書いてあるため） |
 
-Clinical Lounge 側の共通ファイルを直したら、色・名前以外の差分をこちらにも写す。
+Clinical Lounge 側の共通ファイルを直したら、色・名前以外の差分をこちらにも写す。`lounge.css` 末尾の配色ブロックと、`portal/index.html` の入口の青い帯は写さない（Critical だけのもの）。
 
 ## ページの作り方
 
