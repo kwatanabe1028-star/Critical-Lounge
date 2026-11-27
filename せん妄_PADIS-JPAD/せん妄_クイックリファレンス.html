@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>せん妄 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* せん妄：動きの量の模式図（dgm の部品に足す） */
+    .dgm__svg text.m { text-anchor: middle; }
+    .dgm__svg .base { fill: none; stroke: var(--lg-line); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .dgm__svg .act { fill: none; stroke: var(--lg-green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="神経" data-lg-page="せん妄">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">ICU delirium — less is more</span>
+      <h1 class="lg-pagehead__ttl">ICU のせん妄（Less is more とガイドライン）</h1>
+      <p class="lg-pagehead__sub">
+        なぜ静かな患者のせん妄を見逃すのか。なぜ抗精神病薬は「禁止」でも「ルーチン」でもないのか。
+        なぜデクスメデトミジンの扱いが、日本と米国で逆向きになるのか。
+        日本と米国のガイドラインを並べて、学ぶ・教えるための1枚です。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">せん妄の主戦場は、評価・予防・鎮静の設計。<br>抗精神病薬は、危ないときに短く。</h2>
+        <p class="kp1__lede">ICU のせん妄の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>毎日、ツールで評価する</b><span>CAM-ICU か ICDSC で（J-PAD 2014、＋1B）。静かな低活動型は、評価しないと見逃す。せん妄は死亡と ICU 滞在の延長に関連する。</span></li>
+        <li><span class="kp1__no">2</span><b>予防は非薬物と、鎮静の設計で</b><span>早期離床（＋1B）、夜の睡眠環境、浅い鎮静、ベンゾジアゼピンを避ける。予防の抗精神病薬は日米とも勧めない。</span></li>
+        <li><span class="kp1__no">3</span><b>薬は、苦痛や危険を伴う不穏に短く</b><span>抗精神病薬は、日本（J-SSCG 2020、敗血症）は治療に「投与しない」を弱く勧めつつ、生命・身体が危ないときは妨げない。米国（PADIS 2025）は推奨を出していない（2018 年版は「ルーチンに使わない」（条件付き）としつつ、強い苦痛や危険な不穏への短期使用は有益でありうるとしていた）。日本ではせん妄の効能がなく、保険の審査で認める事例がある。</span></li>
+      </ol>
+
+      <figure class="dgm" id="dgmType"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>静かなせん妄は、評価しないと見逃す</b><span>模式図（線は動きの量のイメージで、測った値ではない）。せん妄は過活動型・低活動型・混合型に分けられる。ICU では評価ツール（CAM-ICU・ICDSC）で毎日確かめる（J-PAD 2014・PADIS 2018）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="過活動型の模式図。動きの量が大きく上下する"><path class="base" d="M12 82H148"/><path class="act" d="M12 82L24 40L36 112L48 30L60 100L72 36L84 116L96 34L108 104L120 42L132 110L148 50"/><text x="12" y="20">落ち着かない</text><text x="80" y="150" class="m">時間 →</text></svg><b>過活動型</b><span>興奮し、チューブやラインを抜こうとする</span><em class="dgm__chip" data-pre="見つけ方：">目立つ</em><small>自己抜去などの危険に気づきやすい</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="低活動型の模式図。動きの量がふだんより低く、静か"><path class="base" d="M12 82H148"/><path class="act" d="M12 82C40 112 70 120 100 122S140 124 148 124"/><text x="12" y="20">静か・反応が乏しい</text><text x="80" y="150" class="m">時間 →</text></svg><b>低活動型</b><span>静かで、ぼんやりしている</span><em class="dgm__chip is-hot" data-pre="見つけ方：">評価しないと見逃す</em><small>落ち着いて見え、せん妄と気づかれにくい</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="混合型の模式図。落ち着かない時間と静かな時間が入れ替わる"><path class="base" d="M12 82H148"/><path class="act" d="M12 82L22 44L32 106L42 40L52 104C66 122 82 124 96 122C104 120 108 110 112 100L120 42L130 110L140 46L148 82"/><text x="12" y="20">入れ替わる</text><text x="80" y="150" class="m">時間 →</text></svg><b>混合型</b><span>興奮と静かな時間が、1日の中で入れ替わる</span><em class="dgm__chip" data-pre="見つけ方：">時間をおいて見直す</em><small>1回の評価では片方しか見えないことがある</small></li></ol></figure>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>「穏やか」は、せん妄がない証拠ではない</b>：抗精神病薬の試験 MIND-USA で、せん妄の 89% は低活動型だった。</li>
+          <li><b>予防のハロペリドールは効かなかった</b>：REDUCE（1,789人）で、28日間の生存日数は変わらなかった。</li>
+          <li><b>保険で認められても、禁忌は残る</b>：クエチアピンは糖尿病の患者に禁忌。ハロペリドールはパーキンソン病・重症心不全に禁忌で、静脈内注射では心電図を監視する。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>ICU のせん妄は、評価と予防と鎮静の設計が主戦場で、抗精神病薬は危ないときに短く、という考え方です。
+
+まず評価です。せん妄は死亡や ICU 滞在の延長と関連し、ICU を出た後の認知機能の障害とも関連します。日本の J-PAD は、せん妄を毎日モニタリングすることを強く勧め、ツールは CAM-ICU と ICDSC です。米国の PADIS も、妥当なツールで定期的に評価することを、当然行うべきこととしています。なぜツールが要るかというと、静かなせん妄があるからです。興奮してチューブを抜こうとする過活動型は目立ちますが、ぼんやりして静かな低活動型は、穏やかに見えて気づかれません。抗精神病薬の試験 MIND-USA では、せん妄の89%が低活動型でした。
+
+次に予防です。日本の J-PAD は、早期離床でせん妄の発症と期間を減らすことを強く勧め、夜の照明や音を整えることも勧めています。米国の PADIS も、睡眠・離床・聴覚・視覚などを整える多要素の非薬物介入を提案しています。鎮静も予防の一部です。日本の J-PAD はベンゾジアゼピンとオピオイドを危険因子に挙げ、米国の PADIS 2018 はオピオイドはせん妄のリスクを変えないとしています。痛みは取ったうえで、鎮静は浅く、ベンゾジアゼピンは避けます。予防のための抗精神病薬は、日本も米国も勧めていません（米国はすべての重症患者の予防に使わない、という書き方です）。せん妄のリスクが高い患者にハロペリドールを予防で使った REDUCE では、28日間の生存日数は変わりませんでした。
+
+最後に治療の薬です。米国の PADIS は、2018年に抗精神病薬を「ルーチンに使わない」と提案し、2025年には、使うとも使わないとも推奨を出せない、と書き換えました。積極的に勧めたわけではなく、確実性が低く、決めきれなかったという意味です。日本の J-SSCG 2020 は、敗血症のせん妄の治療に抗精神病薬を投与しないことを弱く勧めつつ、過活動型で生命や身体が危ないときは使うことを妨げない、としています。日本では、せん妄に効能をもつ抗精神病薬はなく、ハロペリドールの内服と注射、クエチアピンなどの内服が、保険の審査で認められています。ただしクエチアピンは糖尿病の患者には禁忌のままです。
+
+デクスメデトミジンは、日米で向きが逆です。日本の J-SSCG 2020 は、敗血症のせん妄の予防に使うことを弱く勧め、治療には使わないことを弱く勧めます。米国の PADIS 2018 は、すべての重症患者の予防には使わず、不穏で人工呼吸から離脱できないせん妄には使うことを提案しています。
+
+Less is more は、せん妄を放っておくことではありません。毎日見つけて、原因を探し、薬は少なく短く、ということです。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>診療の判断は、最新のガイドラインと添付文書で確かめてください。患者ごとの薬や量を出すものではありません。
+    </div>
+
+    <details class="more abbr" id="abbr"><summary>略語の一覧（正式名称）</summary><div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>略語</th><th>正式名称</th><th>日本語</th></tr></thead>
+        <tbody>
+          <tr><td>CAM-ICU</td><td>Confusion Assessment Method for the ICU</td><td>ICU 用のせん妄評価法（話せない人にも使える）</td></tr>
+          <tr><td>ICDSC</td><td>Intensive Care Delirium Screening Checklist</td><td>ICU のせん妄スクリーニングの項目表（8項目）</td></tr>
+          <tr><td>RASS</td><td>Richmond Agitation-Sedation Scale</td><td>鎮静・興奮の深さの尺度</td></tr>
+          <tr><td>PADIS</td><td>Pain, Agitation/sedation, Delirium, Immobility, and Sleep</td><td>米国集中治療医学会（SCCM）の痛み・鎮静・せん妄・不動・睡眠のガイドライン</td></tr>
+          <tr><td>J-PAD</td><td>Japanese guidelines for Pain, Agitation and Delirium</td><td>日本集中治療医学会の痛み・不穏・せん妄管理のガイドライン</td></tr>
+          <tr><td>J-SSCG</td><td>Japanese Clinical Practice Guidelines for Management of Sepsis and Septic Shock</td><td>日本版敗血症診療ガイドライン</td></tr>
+          <tr><td>GPS</td><td>good practice statement</td><td>格付けのない「当然行うべき」文</td></tr>
+          <tr><td>QT・QTc</td><td>QT interval・corrected QT</td><td>心電図の QT 間隔（心拍数で補正したもの）</td></tr>
+          <tr><td>RCT・RR・CI</td><td>randomized controlled trial・relative risk・confidence interval</td><td>ランダム化比較試験・相対リスク・信頼区間</td></tr>
+        </tbody></table></div>
+      <p class="derived">AID-ICU・MIND-USA・REDUCE は試験の名前。推奨の強さの書き方は GL ごとに違う。J-PAD は「＋1B」の形（＋は行う・−は行わない、1 強い・2 弱い、A〜C は確実性。「0」は根拠がないか合意できなかった項目。英字だけの行は推奨ではなく事実の記述）。J-SSCG は GRADE の 1/2 と A〜D。PADIS は strong／conditional と確実性。</p>
+    </div></details>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#assess" data-short="評価"><span class="n">2</span>評価と型</a></li>
+      <li><a href="#prevent" data-short="予防"><span class="n">3</span>予防</a></li>
+      <li><a href="#drug" data-short="薬"><span class="n">4</span>治療の薬</a></li>
+      <li><a href="#sedation" data-short="鎮静"><span class="n">5</span>鎮静との接点</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">6</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日本も米国も、<b>毎日の評価と非薬物の予防が土台</b>で、<b>予防の抗精神病薬は勧めない</b>点で同じです。違うのは<b>デクスメデトミジン</b>で、日本（J-SSCG 2020、敗血症）は予防に弱く勧めて治療には勧めず、米国（PADIS 2018）はすべての重症患者の予防には勧めず、不穏で抜管できないときの治療に勧めます。日本のせん妄の推奨で最新なのは J-PAD 2014 と J-SSCG 2020 で、J-SSCG 2024 にはせん妄の CQ がありません。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>評価と予防が土台。薬は危ないときに短く</b><span>日本を左、米国を右に並べた。推奨の強さは各ガイドラインの表記（J-PAD は ＋/−・1/2・A〜C、J-SSCG は GRADE の 1/2・A〜D）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp"><p class="fc__head">日本（J-PAD 2014・J-SSCG 2020）</p><div class="fc__box"><span class="fc__t">毎日せん妄を評価</span> <span class="fc__cls">+1B</span><span class="fc__sub">CAM-ICU か ICDSC（J-PAD CQ20・21）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">予防の土台：早期離床と非薬物</span> <span class="fc__cls">+1B</span><span class="fc__sub">早期離床（J-PAD CQ26）・夜の睡眠環境（CQ37 +1C）。敗血症では非薬物療法（J-SSCG 2020 CQ10-6、2C）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>せん妄がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">原因を探し、鎮静を見直す</span> <span class="fc__cls">+1B</span><span class="fc__sub">痛み・低酸素血症・低血糖・低血圧・離脱など（J-PAD CQ13）。ベンゾジアゼピンとオピオイドは危険因子（CQ24）</span></div><div class="fc__arrow"><span>生命・身体が危ない過活動型</span></div><div class="fc__box fc__box--info"><span class="fc__t">抗精神病薬などを短期・最小限に</span><span class="fc__sub">短期・最小限は本書の考え方。J-SSCG 2020（敗血症）は治療に抗精神病薬・デクスメデトミジンを投与しない（2B〜2D）が、この場合は使うことを妨げない。せん妄の効能はなく、審査上認める事例あり</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box fc__box--info"><span class="fc__t">予防の抗精神病薬は使わない</span> <span class="fc__cls">−2C</span><span class="fc__sub">非定型抗精神病薬の予防投与は行わない（J-PAD CQ28）。一方、敗血症では、せん妄予防にデクスメデトミジンを投与することを弱く推奨（J-SSCG 2020 CQ10-4、2C。鎮静が要らない患者への日常的な投与は勧めない）</span></div></div></div></div></div><p class="fc__foot">原図はない。J-PAD 2014 と J-SSCG 2020（CQ10 は敗血症が対象、CQ20 は敗血症・集中治療の成人）の推奨表から作った。J-SSCG 2024 にはせん妄の CQ がない。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国（PADIS 2018／2025）</p><div class="fc__box"><span class="fc__t">毎日せん妄を評価</span> <span class="fc__cls">GPS</span><span class="fc__sub">妥当なツールで（PADIS 2018 good practice statement）</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">予防の土台：多要素の非薬物介入</span> <span class="fc__cls">条件付き</span><span class="fc__sub">危険因子を減らし、認知・睡眠・離床・聴覚・視覚を整える（PADIS 2018・低）。メラトニン（PADIS 2025・低）</span></div><div class="fc__arrow"><span></span></div><div class="fc__q"><span>せん妄がある？</span></div><div class="fc__splitw"><div class="fc__split"><div class="fc__br"><p class="fc__brlab"><span>ある</span></p><div class="fc__brin"><div class="fc__box"><span class="fc__t">抗精神病薬</span> <span class="fc__cls">推奨なし</span><span class="fc__sub">使うとも使わないとも推奨を出せない（PADIS 2025・低）。2018 は「ルーチンに使わない」（条件付き・低）が、強い苦痛や危険な不穏には、症状が治まるまで短期間の使用が有益でありうる（2018 の解説）</span></div><div class="fc__arrow"><span>不穏で離脱・抜管できない人工呼吸中</span></div><div class="fc__box"><span class="fc__t">デクスメデトミジン</span> <span class="fc__cls">条件付き</span><span class="fc__sub">PADIS 2018（低）</span></div></div></div><div class="fc__br"><p class="fc__brlab"><span>ない</span></p><div class="fc__brin"><div class="fc__box fc__box--info"><span class="fc__t">予防の薬は使わない</span> <span class="fc__cls">条件付き</span><span class="fc__sub">ハロペリドール・非定型抗精神病薬・デクスメデトミジン・スタチン・ケタミンを、すべての重症患者の予防には使わない（PADIS 2018）</span></div></div></div></div></div><p class="fc__foot">原図はない。PADIS 2018・2025 の推奨から作った。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="assess">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Assessment</span><span class="lg-secttl__jp">評価と型</span></div>
+      <p class="why"><b>なぜ</b>せん妄は予後を悪くし、ICU 滞在と入院を長くし、ICU を出た後も続く認知機能障害と関連する（J-PAD 2014）。一方で、静かなせん妄は印象では見つからない。<b>見つけなければ、原因も探せない</b>。</p>
+      <div class="box">
+        <h3>ガイドライン <span class="en">JP · US</span></h3>
+        <ul class="kp">
+          <li><b>日本</b>：せん妄を日常的にモニタリングする（J-PAD 2014 CQ20、＋1B）。CAM-ICU と ICDSC が、妥当性と信頼性の最も高い評価ツール（CQ21、記述・A）。</li>
+          <li><b>米国</b>：重症の成人は、妥当なツールで定期的にせん妄を評価する（PADIS 2018、good practice statement）。</li>
+          <li><b>危険因子</b>：患者側は年齢・重症度・感染（敗血症）・もともとの認知症、治療側はベンゾジアゼピンとオピオイド（J-PAD 2014 CQ23・24）。米国の PADIS 2018 は、修正できる因子で関連が強いのはベンゾジアゼピンと輸血で、オピオイドの使用はせん妄のリスクを変えないとする（等級なしの記述）。痛みを我慢させてオピオイドを減らす理由にはしない。</li>
+          <li><b>型</b>：過活動型・低活動型・混合型。MIND-USA に登録されたせん妄 566人の 89% は低活動型だった。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="prevent">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Prevention</span><span class="lg-secttl__jp">予防</span></div>
+      <p class="why"><b>なぜ</b>せん妄は、もともとの弱さに、重い病気・薬・不動・眠れない環境が重なって起きる。変えられるのは後ろの側で、<b>予防の中身は「減らす」こと</b>（ベンゾジアゼピン・深い鎮静・不動・夜の光と音）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>予防の手段</th><th>日本</th><th>米国</th></tr></thead>
+        <tbody>
+          <tr><td>早期離床・リハビリ</td><td>せん妄の発症と期間を減らすため、可能ならいつでも早期離床（J-PAD 2014 CQ26・32、＋1B）</td><td>多要素の非薬物介入の一部（PADIS 2018、条件付き・低）</td></tr>
+          <tr><td>睡眠環境</td><td>照明・音を調節し、ケアを日中に集める（J-PAD 2014 CQ37、＋1C）。睡眠ケアとして耳栓・アイマスク・音楽（J-SSCG 2020 CQ20-4-2、2D。対象は敗血症・集中治療の成人）</td><td>睡眠を良くするために騒音と光を減らす（PADIS 2018、条件付き・低）。強い光の療法は使わない（条件付き・中）</td></tr>
+          <tr><td>多要素の非薬物介入</td><td>敗血症のせん妄予防に非薬物療法（J-SSCG 2020 CQ10-6、2C）</td><td>危険因子を減らし、認知・睡眠・離床・聴覚・視覚を整える（PADIS 2018、条件付き・低）</td></tr>
+          <tr><td>抗精神病薬の予防投与</td><td>薬によるせん妄予防プロトコルを使うべきとはいえない（J-PAD 2014 CQ27、0，C）。非定型抗精神病薬は行わない（CQ28、−2C）。ハロペリドールで予防できるとはいえない（0，C）。敗血症ではハロペリドール（2B）・非定型（2C）とも投与しない（J-SSCG 2020）</td><td>すべての重症患者の予防に、ハロペリドール・非定型抗精神病薬を使わない（PADIS 2018、条件付き）</td></tr>
+          <tr><td>デクスメデトミジンの予防投与</td><td>承認量で使うべきかは不明（J-PAD 2014、0，C）。敗血症のせん妄予防に投与する（J-SSCG 2020 CQ10-4、2C。鎮静が要らない患者への日常的な投与を勧めるものではない）</td><td>すべての重症患者の予防には使わない（PADIS 2018、条件付き）</td></tr>
+          <tr><td>メラトニン</td><td>日本の GL に推奨の行はない。日本の医薬品はメラトベルだけで、効能は小児期の神経発達症に伴う入眠困難の改善（成人の ICU の効能はない）</td><td>ICU の成人にメラトニンを提案（PADIS 2025、条件付き・低）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <h3>試験 <span class="en">RCT · cohort</span></h3>
+        <ul class="kp">
+          <li><b>REDUCE</b>（せん妄リスクの高い ICU の成人 1,789人）：予防にハロペリドールを1日3回静注しても、28日間の生存日数は中央値 28日 vs 28日。15個の二次評価項目もすべて差なし。</li>
+          <li><b>ABCDEF バンドル</b>（68 ICU・15,226人の前向きコホート）：すべて実施した日は、せん妄が少なかった（調整 OR 0.60）。観察研究で、因果は決まっていない（Pun 2019）。日本の J-PAD 2014 は、複数のケアをまとめたバンドルを導入・継続し、チェックリストなどで実施率を高めることを提案し（CQ36②、＋2B）、多職種チームで多面的に取り組むことを勧めている（CQ36①、＋1C）。J-SSCG 2024 は、ABCDEFGH バンドルで PICS を予防できるかは今後の研究課題としている（FRQ7-1、推奨なし）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="drug">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Drugs for delirium</span><span class="lg-secttl__jp">治療の薬</span></div>
+      <p class="why"><b>なぜ</b>抗精神病薬は興奮を抑えるが、せん妄の原因を治す薬ではない。大きな試験では、せん妄の日数を一貫して減らさず、死亡については点推定が低い方向でも確定していない。<b>完全に安全な抗精神病薬はない</b>（本書）。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>論点</th><th>日本</th><th>米国</th></tr></thead>
+        <tbody>
+          <tr><td>抗精神病薬で治療</td><td>敗血症のせん妄治療に、ハロペリドール（2C）・非定型抗精神病薬（2B）を投与しない。過活動型で生命や身体が危ないときは使うことを妨げない（J-SSCG 2020 CQ10-5）。せん妄の期間を短くする薬物治療のデータは少ない（J-PAD 2014、0，C）</td><td>2018：ルーチンに使わない（PADIS 2018、条件付き・低）。ただし、せん妄による強い苦痛（不安・恐怖・幻覚・妄想）や、自分や他人を傷つける恐れのある不穏には、症状が治まるまでの短期間の使用が有益でありうる（同推奨の解説）。2025：通常ケアと比べて、使うとも使わないとも推奨を出せない（PADIS 2025、確実性 低）</td></tr>
+          <tr><td>デクスメデトミジンで治療</td><td>敗血症のせん妄治療に投与しない（J-SSCG 2020 CQ10-5、2D）。持続鎮静が要るせん妄で、承認量のデクスメデトミジンがベンゾジアゼピンよりよいかは不明（J-PAD 2014、0，C。海外の試験は日本の上限 0.7 µg/kg/時の2倍まで使っている）</td><td>不穏で人工呼吸からの離脱・抜管ができないせん妄に使う（PADIS 2018、条件付き・低）</td></tr>
+          <tr><td>せん妄の手前（亜症候性）</td><td>推奨の行なし</td><td>ハロペリドール・非定型抗精神病薬を使わない（PADIS 2018、条件付き）</td></tr>
+        </tbody></table></div>
+      <div class="box">
+        <h3>試験とメタ解析 <span class="en">RCT · meta</span></h3>
+        <ul class="kp">
+          <li><b>MIND-USA</b>（566人）：ハロペリドール・ziprasidone・プラセボで、せん妄・昏睡のない生存日数は 7.9／8.7／8.5日で差なし。</li>
+          <li><b>AID-ICU</b>（1,000人）：ハロペリドール 2.5 mg を1日3回静注（＋頓用、1日最大 20 mg）。90日間の生存・退院日数は 35.8 vs 32.9日で有意差なし。90日死亡は 36.3% vs 43.3% と低かったが、二次評価項目。</li>
+          <li><b>メタ解析</b>：ハロペリドールの11試験のうち、プラセボと比べた5試験で死亡 RR 0.89（96.7% CI 0.77〜1.03、有意差なし。Andersen-Ranberg 2023）。抗精神病薬の5試験で、せん妄・昏睡のない日数 MD 0.90日（95% CI −0.32〜2.12、有意差なし。Carayannopoulos 2024）。</li>
+          <li><b>薬どうし</b>：65歳以上の大手術後に経口の抗精神病薬を使った 17,115人で、ハロペリドール・オランザピン・クエチアピン・リスペリドンの院内死亡に有意差なし（Kim 2023、観察研究。使わない群との比較ではない）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：日本の保険の扱い（審査情報提供事例）と、添付文書の禁忌</summary><div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>薬</th><th>効能（添付文書）</th><th>せん妄への処方（審査情報提供事例）</th><th>主な禁忌・注意</th></tr></thead>
+          <tbody>
+            <tr><td>ハロペリドール（セレネース）</td><td>統合失調症・躁病</td><td>内服・注射とも、器質的疾患に伴うせん妄・精神運動興奮状態・易怒性に審査上認める（事例166）</td><td>昏睡、重症の心不全、パーキンソン病・レビー小体型認知症などは禁忌。注射は QT 延長・Torsades de pointes の報告があり、静脈内注射では心電図などを監視</td></tr>
+            <tr><td>クエチアピン（セロクエル）</td><td>統合失調症</td><td>内服で審査上認める（事例165）</td><td>糖尿病の患者・既往のある患者は禁忌。高血糖の警告</td></tr>
+            <tr><td>リスペリドン（リスパダール）</td><td>統合失調症ほか</td><td>内服で審査上認める（事例168）</td><td>昏睡などは禁忌。糖尿病は禁忌ではなく、注意の扱い</td></tr>
+            <tr><td>ペロスピロン（ルーラン）</td><td>統合失調症</td><td>内服で審査上認める（事例167）</td><td>このページでは添付文書を確かめていない</td></tr>
+          </tbody></table></div>
+        <p class="derived">審査情報提供事例 165〜168 は 2011年9月26日（社会保険診療報酬支払基金、現 医療情報基盤・診療報酬審査支払機構）。審査で認めるのは処方の扱いで、禁忌は外れない。オランザピンのせん妄への事例は見つからなかった（オランザピンも統合失調症などの効能で糖尿病は禁忌）。添付文書：セレネース注 2025年5月改訂・錠 2026年7月改訂、セロクエル 2026年9月改訂、リスパダール錠 2025年1月改訂、ジプレキサ錠 2026年8月改訂。用量は効能外の使用になるので、このページには載せない。</p>
+      </div></details>
+    </section>
+
+    <section class="sec" id="sedation">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Sedation and delirium</span><span class="lg-secttl__jp">鎮静との接点</span></div>
+      <p class="why"><b>なぜ</b>深い鎮静とベンゾジアゼピンは、せん妄を増やし、せん妄を見えなくもする。<b>抗精神病薬を減らす近道は、鎮静を浅く、薬を少なくすること</b>。</p>
+      <div class="box">
+        <h3>要点 <span class="en">JP · US</span></h3>
+        <ul class="kp">
+          <li><b>鎮静薬</b>：日本は非ベンゾジアゼピン系を優先（J-PAD 2014、＋2C）。米国は、人工呼吸中で浅い鎮静・せん妄の軽減を最も優先するとき、デクスメデトミジンをプロポフォールより（PADIS 2025、条件付き・中）。くわしくは「鎮痛・鎮静」のページ。</li>
+          <li><b>抗精神病薬で鎮静薬が減る？</b>：人工呼吸中にクエチアピンかオランザピンを始めた 107人で、48時間以内に鎮静薬・鎮痛薬の累積量が 20% 以上減った人が 77.6%（単施設・後ろ向き。プロポフォールは減り、オピオイドは変わらず、デクスメデトミジンはむしろ増えた。Assadoon 2024）。因果は言えない。</li>
+          <li><b>身体抑制</b>：ほかの方法では患者を危険にさらすときだけにし、日常的に使わない（J-PAD 2014、−1C）。集中治療中の身体拘束を避ける（J-SSCG 2020 CQ20-3、2C）。米国の PADIS 2018 も、身体抑制の有効性は示されておらず、計画外の抜管や不穏を増やすおそれがあるとする（等級なしの記述）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>80代、腹部術後で抜管した翌日。静かで、話しかけるとぼんやり返事をする。看護記録は「穏やか」。せん妄はない？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：せん妄を日常的にモニタリングし（J-PAD 2014、＋1B）、CAM-ICU か ICDSC で評価する。年齢は患者側の危険因子。</li>
+          <li><b>米国</b>：妥当なツールで定期的に評価する（PADIS 2018、good practice statement）。</li>
+          <li><b>教えるポイント</b>：低活動型は静かで、印象では「穏やか」に見える。MIND-USA のせん妄の 89% は低活動型。見つけたら、原因（痛み・低酸素・薬・感染など）を探す（2章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>せん妄のリスクが高い高齢の ICU 患者。「予防にハロペリドールを少量、定時で入れておこう」と言われた。どう考える？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：ハロペリドールで予防できるとはいえない（J-PAD 2014、0，C）。敗血症ではハロペリドールを予防に投与しない（J-SSCG 2020、2B）。予防の土台は早期離床（＋1B）と睡眠環境（＋1C）。</li>
+          <li><b>米国</b>：すべての重症患者の予防にハロペリドールを使わない（PADIS 2018、条件付き）。REDUCE（1,789人）で、生存日数・せん妄の発生に差がなかった。</li>
+          <li><b>教えるポイント</b>：予防は「足す」より「減らす」（深い鎮静・ベンゾジアゼピン・不動・夜の光と音）。日本では、せん妄にハロペリドールを使う保険の扱いも、器質的疾患に伴うせん妄などへの処方で、予防ではない（3・4章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>人工呼吸中、せん妄で不穏が強く、離脱が進まない。デクスメデトミジンを使うか？（日本と米国で考え方が違う）</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：敗血症のせん妄治療にデクスメデトミジンを投与しない（J-SSCG 2020、2D。ただし過活動型で生命・身体が危ないときは使うことを妨げない）。承認量でベンゾジアゼピンよりよいかは不明（J-PAD 2014、0，C）。効能は「集中治療における人工呼吸中及び離脱後の鎮静」で、維持は 0.7 µg/kg/時を超えない。</li>
+          <li><b>米国</b>：不穏で人工呼吸からの離脱・抜管ができないせん妄に使う（PADIS 2018、条件付き・低）。</li>
+          <li><b>教えるポイント</b>：同じ薬で日米の向きが逆になるのは、根拠にした RCT（Reade 2016）を、J-SSCG 2020 は益と害の向きが逆（死亡が増える方向・ICU 滞在が短くなる方向）で確実性が「非常に低」と判断し、PADIS 2018 は使うことを提案したため。J-SSCG 2020 の対象は敗血症だが、もとにした試験は ICU の重症患者で、敗血症に限らない。日本の承認の維持量（0.2〜0.7 µg/kg/時）は海外の量より少ないことにも、J-SSCG は注意を促している。使うなら、まず痛み・原因・鎮静の深さを見直したうえで（4・5章）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本集中治療医学会 J-PAD ガイドライン作成委員会. 日本版・集中治療室における成人重症患者に対する痛み・不穏・せん妄管理のための臨床ガイドライン（J-PAD）2014. 日本集中治療医学会雑誌 2014;21:539-79（CQ13・15・19〜32・36・37・39）</li>
+        <li>日本集中治療医学会・日本救急医学会. 日本版敗血症診療ガイドライン 2020（J-SSCG 2020）. 日本集中治療医学会雑誌 2021;28 Suppl（CQ10-4〜10-6・20-3・20-4）／英語版：Egi M et al. Acute Med Surg 2021;8:e659。J-SSCG 2024 にはせん妄の CQ がない</li>
+        <li>日本集中治療医学会・日本救急医学会. 日本版敗血症診療ガイドライン 2024（J-SSCG 2024）. 日本集中治療医学会雑誌 2024;31 Suppl 2（FRQ7-1）</li>
+        <li>PMDA 医療用医薬品 添付文書（電子添文）：セレネース注（2025年5月改訂）・錠（2026年7月改訂）、セロクエル（2026年9月改訂）、リスパダール錠（2025年1月改訂）、ジプレキサ錠（2026年8月改訂）、プレセデックス静注液（2026年8月改訂）、メラトベル（PMDA 医療用医薬品情報）</li>
+        <li>社会保険診療報酬支払基金（現 医療情報基盤・診療報酬審査支払機構）. 審査情報提供事例 165〜168（2011年9月26日）</li>
+        <li>Devlin JW et al. Clinical practice guidelines for the prevention and management of pain, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU（PADIS）. Crit Care Med 2018;46:e825-73（PMID 30113379）。SCCM 公式日本語訳（2019）で本文を確認</li>
+        <li>Lewis K et al. A focused update to the clinical practice guidelines for the prevention and management of pain, anxiety, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. Crit Care Med 2025;53:e711-27（PMID 39982143）</li>
+        <li>Girard TD et al. Haloperidol and ziprasidone for treatment of delirium in critical illness（MIND-USA）. N Engl J Med 2018;379:2506-16（PMID 30346242）</li>
+        <li>Andersen-Ranberg NC et al. Haloperidol for the treatment of delirium in ICU patients（AID-ICU）. N Engl J Med 2022;387:2425-35（PMID 36286254）</li>
+        <li>van den Boogaard M et al. Effect of haloperidol on survival among critically ill adults with a high risk of delirium: the REDUCE randomized clinical trial. JAMA 2018;319:680-90（PMID 29466591）</li>
+        <li>Andersen-Ranberg NC et al. Haloperidol for the treatment of delirium in critically ill patients: an updated systematic review with meta-analysis and trial sequential analysis. Crit Care 2023;27:329（PMID 37633991）／Carayannopoulos et al. Antipsychotics in the treatment of delirium in critically ill patients. Crit Care Med 2024;52:1087-96（PMID 38488422）</li>
+        <li>Kim et al. Comparative safety analysis of oral antipsychotics for in-hospital adverse clinical events in older adults after major surgery. Ann Intern Med 2023;176:1153-62（PMID 37665998）</li>
+        <li>Assadoon et al. Evaluation of atypical antipsychotics for the facilitation of weaning sedation in mechanically ventilated critically ill patients. J Intensive Care Med 2024;39:52-8（PMID 37431208）</li>
+        <li>Pun BT et al. Caring for critically ill patients with the ABCDEF bundle: results of the ICU Liberation Collaborative in over 15,000 adults. Crit Care Med 2019;47:3-14（PMID 30339549）</li>
+        <li>太田啓介. Less is More 考える集中治療 Ver.2.0. 金芳堂（1章 せん妄）</li>
+      </ol>
+      <p>内容は 2026年11月に、上の版で確認しました。本書の記載は「本書」と書いて区別しています。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
