@@ -76,7 +76,7 @@
     .s2 { background: var(--lg-green); }
     .s3 { background: var(--lg-ink); }
     .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
-    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6em + 10px) 4px calc(6.5em + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
     .rbar__axis span { position: absolute; transform: translateX(-50%); }
     .rbar__axis span:last-child { transform: translateX(-80%); }
 
@@ -571,10 +571,22 @@
       </div>
 
       <details class="kp1__talk">
-        <summary>話す原稿（約1分）</summary>
+        <summary>話す原稿（約3分）</summary>
         <div class="ex" style="margin:12px 0 0">
-          <div class="ex__bar"><span>1分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
-<pre>肺保護換気は、量も圧も酸素も、足りる最小限で、という考え方です。まず一回換気量は、予測体重で4から8 mL/kg。ARDS でなくても、この幅が目安です。ただし、下げるほど良いわけではありません。非 ARDS で低い換気量を目指した試験でも、予後は変わりませんでした。次に、プラトー圧と driving pressure を見ます。同じ量でも、空気の入る肺が小さいと、圧は高くなります。最後に、PEEP と酸素は上げすぎない。高い PEEP には一律の利益がなく、肺の過膨張や循環への害もあります。日本は ARDS 全体に、米国は中等症以上の ARDS に、高めを弱く勧めていますが、日本の GL が採用した試験の「高め」も初日10から16程度です。酸素は SpO2 96% を超えないこと。ただし下げすぎも避けます。</pre>
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>肺保護換気は、量も圧も酸素も、足りる最小限で、という考え方です。ただし、下げるほど良いという根拠もありません。
+
+まず一回換気量です。肺の大きさは実際の体重ではなく身長と性別で決まるので、量は予測体重あたりで考え、4から8 mL/kg が目安です。ARDS では日本も米国も欧州も同じ幅で、米国の AARC は ARDS でなくてもこの幅かを確かめるよう勧めています。8を超える量は、観察研究で死亡の増加と関連します。一方、非 ARDS で低い換気量を目指した PReVENT では、予後は変わりませんでした。ARDS を多く含む急性低酸素性呼吸不全で、体外式の CO2 除去を使ってさらに下げた REST でも、90日死亡は下がらず、重い有害事象が増えました。8を超えると害と関連する、という話と、下げるほど良い、という話は別の問いです。
+
+そして ARDS は見逃されます。LUNG SAFE では、軽症の ARDS を臨床医が認識できたのは約半数でした。診断を待たずに、最初から肺を守る設定にしておきます。
+
+次に圧です。driving pressure は、プラトー圧から PEEP を引いた値で、換気量をコンプライアンスで割ったものにあたります。同じ量でも、空気の入る肺が小さい人ほど、この圧は上がります。ただし、driving pressure と生存の強い関連は観察研究の層で、これを目標にして死亡が減った RCT はまだありません。
+
+最後に PEEP と酸素です。PEEP が足りないと肺胞がつぶれては開き、多すぎると過膨張して、静脈還流や右心、腎臓の血流を圧迫します。両方の害が打ち消し合う範囲では、上げても下げても結果が変わりにくいので、高い PEEP の利益は一律ではありません。低い換気量を使った試験をまとめても、高い PEEP で死亡に有意差はありませんでした。日本は ARDS 全体に、米国は中等症以上に高めを弱く勧め、欧州は、高めと低めのどちらを使うか、推奨を出していません。日本の GL が採用した試験の「高め」も初日10から16程度で、『Less is More』という本の目安の16未満と、大きくは離れていません。
+
+酸素には、問いの違う3つの答えがあります。酸素を投与している急性期の内科患者で、超えない上限は SpO2 96%。日本の敗血症のガイドラインも、高め（98から100%）にしないことを弱く勧めています。人工呼吸中の患者で88から92%を目指しても、死亡は変わりませんでした。そして日本の ARDS 診療ガイドラインは、極端に低い目標にしないことを提案しています。上げすぎず、下げすぎない、です。
+
+Less is more は、何もしないことではありません。換気量も PEEP も酸素も、害と利益を比べて、足りる最小限を選ぶ、ということです。</pre>
         </div>
       </details>
     </section>
