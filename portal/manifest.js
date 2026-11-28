@@ -1,15 +1,15 @@
 /* Auto-generated from desks.json / news.json — do not edit by hand. */
 window.PORTAL_MANIFEST = {
-  "version": "1.1.0",
-  "updated": "2026-11-28",
-  "changelogNote": "2026-11-28 神経デスクに鎮痛・鎮静、早期リハビリテーション、せん妄の3ページ",
+  "version": "1.2.0",
+  "updated": "2026-11-29",
+  "changelogNote": "2026-11-29 呼吸デスクに SBT と人工呼吸器離脱のページ",
   "desks": [
     {
       "id": "desk-respiratory",
       "roleLabel": "Critical desk",
       "nameEn": "Respiratory",
       "name": "呼吸",
-      "lede": "人工呼吸・ARDS・酸素療法を、図と日米欧のガイドラインの並びで学ぶ。",
+      "lede": "人工呼吸・ARDS・酸素療法・人工呼吸器離脱を、図と日米欧のガイドラインの並びで学ぶ。",
       "keywords": [
         "呼吸",
         "人工呼吸",
@@ -18,7 +18,10 @@ window.PORTAL_MANIFEST = {
         "急性呼吸窮迫症候群",
         "呼吸不全",
         "酸素",
-        "Less is more"
+        "Less is more",
+        "離脱",
+        "抜管",
+        "ウィーニング"
       ],
       "tools": [
         {
@@ -60,6 +63,43 @@ window.PORTAL_MANIFEST = {
             "ESICM",
             "AARC",
             "J-SSCG"
+          ]
+        },
+        {
+          "href": "../SBT_3学会-ATS-AARC/SBT_クイックリファレンス.html",
+          "title": "SBT と人工呼吸器離脱（Less is more とガイドライン）",
+          "desc": "SAT と SBT の毎日の評価・SBT のやり方（圧・時間・回数）・開始基準と昇圧薬・補助あり／なしを生理学とアウトカムの層で分けて・心不全や COPD と WIPO・抜管後の NIV と HFNC を、日本（3学会合同プロトコル 2015・J-SSCG 2020・ARDS 診療ガイドライン2021）と米国・欧州（ATS/CHEST 2017・AARC 2024・ERS）で並べて学ぶ。模式図と全体の地図、考えてみる問い3つ",
+          "keywords": [
+            "SBT",
+            "自発呼吸トライアル",
+            "SAT",
+            "自発覚醒トライアル",
+            "人工呼吸器離脱",
+            "ウィーニング",
+            "weaning",
+            "抜管",
+            "再挿管",
+            "T ピース",
+            "Tピース",
+            "プレッシャーサポート",
+            "PSV",
+            "CPAP",
+            "RSBI",
+            "3学会合同プロトコル",
+            "離脱プロトコル",
+            "WIPO",
+            "離脱誘発性肺水腫",
+            "カフリークテスト",
+            "NIV",
+            "NPPV",
+            "HFNC",
+            "ハイフロー",
+            "PROMIZING",
+            "WEAN SAFE",
+            "ATS/CHEST",
+            "AARC",
+            "昇圧薬",
+            "ノルアドレナリン"
           ]
         }
       ]
@@ -207,9 +247,16 @@ window.PORTAL_MANIFEST = {
   ]
 };
 window.PORTAL_NEWS = {
-  "version": "1.1.0",
-  "updated": "2026-11-28",
+  "version": "1.2.0",
+  "updated": "2026-11-29",
   "news": [
+    {
+      "date": "2026-11-29",
+      "category": "新ツール",
+      "title": "SBT と人工呼吸器離脱のページを公開（呼吸デスク）",
+      "body": "SAT と SBT の毎日の評価から、SBT のやり方・開始基準・補助あり／なし・WIPO・抜管後の支えまでを、日本（3学会合同プロトコル・J-SSCG 2020）と米国・欧州（ATS/CHEST 2017・AARC 2024・ERS）で並べました。「補助なしは抜管後に近い」と「転帰が良い」を、生理学とアウトカムの層に分けて読めるようにしています。",
+      "href": "../SBT_3学会-ATS-AARC/SBT_クイックリファレンス.html"
+    },
     {
       "date": "2026-11-28",
       "category": "新ツール",

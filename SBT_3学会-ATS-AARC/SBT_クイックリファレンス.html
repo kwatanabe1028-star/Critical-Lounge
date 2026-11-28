@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBT と人工呼吸器離脱 クイックリファレンス</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/lounge.css">
+  <link rel="stylesheet" href="../assets/tocbar.css">
+
+  <style>
+    /* ---------------------------------------------------------------
+       学ぶページの見た目（正本：スキルの assets/page/page.css）。共通部品は ../assets/lounge.css
+       縁の太いアクセントバーは使わない（薄塗り＋強調は反転）
+       --------------------------------------------------------------- */
+    .container {
+      width: min(100% - 2rem, var(--lg-inner));
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+
+    /* ---- 1分でわかるキーポイント ---- */
+    .sp-only { display: none; }
+    @media (max-width: 520px) { .sp-only { display: inline; } }
+    .kp1 {
+      margin: 0 0 32px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      overflow: hidden;
+    }
+    .kp1__hero { padding: 26px 28px 22px; background: var(--lg-ink); color: var(--lg-white); }
+    .kp1__kicker { display: block; font-family: var(--lg-en); font-size: .75rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+    .kp1__ttl { margin: .35em 0 0; font-family: var(--lg-mincho); font-size: clamp(1.3rem, 3.6vw, 1.75rem); font-weight: 900; line-height: 1.45; letter-spacing: .05em; color: var(--lg-white); }
+    .kp1__lede { margin: .6em 0 0; font-size: .875rem; opacity: .85; }
+
+    .kp1__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 24px 28px 8px; list-style: none; counter-reset: none; }
+    .kp1__flow li { position: relative; display: flex; flex-direction: column; gap: .35em; padding: 16px 16px 14px; font-size: .8125rem; line-height: 1.75; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__flow li + li::before {
+      content: "→"; position: absolute; left: -22px; top: 50%; transform: translateY(-50%);
+      font-size: 1.1rem; color: var(--lg-green-lt);
+    }
+    .kp1__flow b { font-family: var(--lg-mincho); font-size: 1rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__flow strong { color: var(--lg-ink); }
+    .kp1__no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; font-family: var(--lg-en); font-weight: 700; font-size: .95rem; color: var(--lg-white); background: var(--lg-ink); border-radius: 50%; }
+    @media (max-width: 760px) {
+      .kp1__flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .kp1__flow li + li::before { content: "↓"; left: 50%; top: -20px; transform: translateX(-50%); }
+    }
+
+    .kp1__charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 16px 28px 4px; }
+    @media (max-width: 760px) { .kp1__charts { grid-template-columns: minmax(0, 1fr); } }
+    .kp1__fig { margin: 0; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .kp1__fig figcaption { margin-bottom: 12px; }
+    .kp1__fig figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__fig figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .kp1__note, .kp1__example { margin: 10px 0 0; font-size: .75rem; line-height: 1.75; color: var(--lg-text-sub); }
+    .kp1__note a { color: var(--lg-blue); }
+    .kp1__example { padding: 8px 10px; color: var(--lg-text); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .kp1__example strong { color: var(--lg-ink); }
+
+    /* 横棒と範囲の棒（使うと伝わるときだけ）：単一系列。色は同じ緑の濃淡＝大きさ */
+    @media (min-width: 521px) { .hbar__lab { white-space: nowrap; } }
+    .hbar__row, .rbar__row { display: grid; grid-template-columns: 12.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin-bottom: 9px; font-size: .75rem; }
+    @media (max-width: 520px) { .hbar__row { grid-template-columns: 7.8em minmax(0, 1fr) 3.6em; } }
+    .rbar__row { grid-template-columns: 6.5em minmax(0, 1fr) 4.6em; }
+    .hbar__lab, .rbar__lab { line-height: 1.35; color: var(--lg-text); }
+    .hbar__track, .rbar__track { position: relative; height: 14px; background: var(--lg-paper2); border-radius: 4px; }
+    .hbar__bar { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+    .rbar__bar { position: absolute; top: 0; bottom: 0; border-radius: 4px; min-width: 8px; }
+    .s1 { background: var(--lg-green-lt); }
+    .s2 { background: var(--lg-green); }
+    .s3 { background: var(--lg-ink); }
+    .hbar__val, .rbar__val { font-family: var(--lg-en); font-weight: 600; font-size: .9rem; color: var(--lg-ink); white-space: nowrap; }
+    .rbar__axis { position: relative; height: 14px; margin: 0 calc(4.6 * .75rem + 10px) 4px calc(6.5 * .75rem + 10px); font-family: var(--lg-en); font-size: .6875rem; color: var(--lg-text-faint); }
+    .rbar__axis span { position: absolute; transform: translateX(-50%); }
+    .rbar__axis span:last-child { transform: translateX(-80%); }
+
+    .kp1__traps { margin: 16px 28px 0; padding: 14px 18px; background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .kp1__traps-ttl { margin: 0 0 6px; font-family: var(--lg-mincho); font-weight: 700; color: var(--lg-amber); letter-spacing: .05em; }
+    .kp1__traps ul { margin: 0; padding-left: 1.2em; font-size: .8125rem; line-height: 1.85; }
+    .kp1__traps b, .kp1__traps strong { color: var(--lg-ink); }
+
+    .kp1__talk { margin: 14px 28px 22px; }
+    .kp1__talk summary { cursor: pointer; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); letter-spacing: .04em; }
+    .kp1__talk summary:hover { color: var(--lg-green); }
+    @media (max-width: 520px) {
+      .kp1__hero { padding: 22px 18px 18px; }
+      .kp1__flow, .kp1__charts { padding-left: 16px; padding-right: 16px; }
+      .kp1__traps, .kp1__talk { margin-left: 16px; margin-right: 16px; }
+    }
+
+    /* ---- 注意書き ---- */
+    .notice {
+      margin: 0 0 28px;
+      padding: 16px 20px;
+      font-size: .78125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-beige) 26%, var(--lg-white));
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .notice b { color: var(--lg-ink); }
+    .notice ul { margin: .4em 0 0; padding-left: 1.3em; }
+
+    /* ---- 目次 ---- */
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 40px;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .5em;
+      padding: .45em 1em;
+      font-size: .8125rem;
+      color: var(--lg-ink);
+      text-decoration: none;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: 999px;
+      transition: background var(--lg-ease), color var(--lg-ease);
+    }
+    .toc a:hover { background: var(--lg-ink); color: var(--lg-white); border-color: var(--lg-ink); }
+    .toc .n { font-family: var(--lg-en); font-weight: 600; color: var(--lg-green-lt); }
+    .toc a:hover .n { color: inherit; }
+
+    /* ---- セクション ---- */
+    .sec { margin: 0 0 64px; }
+    .sec .lg-secttl { margin-bottom: 1.4rem; }
+    .lede {
+      margin: 0 0 1.2rem;
+      font-size: .9375rem;
+      line-height: 1.95;
+      color: var(--lg-text);
+    }
+    .box {
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+      box-shadow: var(--lg-shadow);
+      padding: 22px 26px;
+      margin: 0 0 18px;
+    }
+    .box h3 {
+      margin: 0 0 .7rem;
+      font-family: var(--lg-mincho);
+      font-size: 1rem;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .box h3 .en {
+      display: block;
+      font-family: var(--lg-en);
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lg-green-lt);
+      margin-bottom: .25em;
+    }
+    .kp { margin: 0; padding-left: 1.2em; font-size: .875rem; line-height: 1.9; }
+    .kp li { margin-bottom: .35em; }
+    .kp li::marker { color: var(--lg-green-lt); }
+    .kp b { color: var(--lg-ink); }
+
+    .jp {
+      margin: 0 0 18px;
+      padding: 16px 20px;
+      font-size: .8125rem;
+      line-height: 1.9;
+      background: color-mix(in srgb, var(--lg-amber) 8%, var(--lg-white));
+      border: 1px solid color-mix(in srgb, var(--lg-amber) 26%, var(--lg-white));
+      border-radius: var(--lg-r-sm);
+    }
+    .jp .ttl {
+      display: block;
+      font-family: var(--lg-mincho);
+      font-weight: 700;
+      color: var(--lg-amber);
+      margin-bottom: .3em;
+      letter-spacing: .05em;
+    }
+    .jp ul { margin: 0; padding-left: 1.2em; }
+
+    /* ---- 話す原稿（コピーボタンつき） ---- */
+    .ex {
+      margin: 0 0 18px;
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+      background: var(--lg-paper2);
+      overflow: hidden;
+    }
+    .ex__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--lg-ink);
+      border-bottom: 1px solid var(--lg-line);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-paper2));
+    }
+    .ex pre {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--lg-mono);
+      font-size: .78125rem;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--lg-text);
+    }
+    .copybtn {
+      min-height: 30px;
+      padding: .2em 1em;
+      font-family: var(--lg-gothic);
+      font-size: .75rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copybtn:hover { background: var(--lg-green); }
+    .copybtn.is-done { background: var(--lg-green-lt); }
+
+    /* ---- 表 ---- */
+    .tbl { width: 100%; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
+    .tbl th, .tbl td { padding: .55em .7em; border-bottom: 1px solid var(--lg-line-soft); text-align: left; vertical-align: top; }
+    .tbl thead th {
+      font-size: .75rem;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+      background: color-mix(in srgb, var(--lg-beige) 30%, var(--lg-white));
+      border-bottom: 1px solid var(--lg-line);
+      white-space: nowrap;
+    }
+    .tbl td.num, .tbl th.num { white-space: nowrap; }
+    .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--lg-paper2) 40%, var(--lg-white)); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tbl th:first-child, .tbl td:first-child { min-width: 6.5em; }   /* スマホで1列目が縦書きにつぶれないように（表は横に動かせる） */
+    .tbl td { min-width: 7em; }
+    .tbl td.num { min-width: 0; }
+    @media (max-width: 640px) {   /* 見出しを折り返し、日米の列を1画面に並べる */
+      .tbl thead th { white-space: normal; }
+      .tbl th:first-child, .tbl td:first-child { min-width: 5em; }
+      .tbl th, .tbl td { padding-left: .45em; padding-right: .45em; }
+    }
+    .tbl .sub { display: block; font-size: .6875rem; color: var(--lg-text-sub); }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 18px 20px 8px;
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line-soft);
+      border-radius: var(--lg-r);
+    }
+    legend {
+      padding: 0 .4em;
+      font-family: var(--lg-mincho);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--lg-ink);
+    }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 520px) { .row--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .f { display: block; margin-bottom: 12px; }
+    .f > span {
+      display: block;
+      margin-bottom: .3em;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lg-ink);
+    }
+    .f input[type="number"], .f select {
+      width: 100%;
+      min-height: 42px;
+      padding: .4em .7em;
+      font-family: var(--lg-gothic);
+      font-size: .9375rem;
+      color: var(--lg-text);
+      background: var(--lg-white);
+      border: 1px solid var(--lg-line);
+      border-radius: var(--lg-r-sm);
+    }
+    .f input:focus, .f select:focus { outline: none; border-color: var(--lg-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lg-blue) 18%, transparent); }
+    .ck { position: relative; display: block; padding-left: 1.75em; margin: 0 0 9px; font-size: .8125rem; line-height: 1.6; cursor: pointer; }
+    .ck input { position: absolute; left: 0; top: .2em; margin: 0; width: 16px; height: 16px; accent-color: var(--lg-green); }
+    .ck small { color: var(--lg-text-sub); }
+
+    .derived { font-size: .75rem; color: var(--lg-text-sub); margin: 6px 0 0; line-height: 1.7; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 38px;
+      padding: .35em 1.3em;
+      font-family: var(--lg-gothic);
+      font-size: .8125rem;
+      color: var(--lg-white);
+      background: var(--lg-ink);
+      border: 1px solid var(--lg-ink);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--lg-green); border-color: var(--lg-green); }
+    .btn--ghost { color: var(--lg-ink); background: transparent; border-color: var(--lg-line); }
+    .btn--ghost:hover { color: var(--lg-white); }
+
+    .source-note {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      font-size: .75rem;
+      line-height: 1.9;
+      color: var(--lg-text-sub);
+      border-top: 1px solid var(--lg-line);
+    }
+    .source-note h3 { margin: 0 0 .7em; font-family: var(--lg-mincho); font-size: .875rem; letter-spacing: .06em; color: var(--lg-ink); }
+    .source-note ol { margin: 0; padding-left: 1.4em; }
+    .source-note li { margin-bottom: .4em; overflow-wrap: anywhere; }
+    .source-note a { color: var(--lg-blue); word-break: break-all; }
+
+    /* ---- 学ぶページの部品：なぜ・くわしく・問い・スコア ---- */
+    .why { margin: 0 0 16px; padding: 14px 18px; font-size: .875rem; line-height: 1.9; background: color-mix(in srgb, var(--lg-green-lt) 8%, var(--lg-white)); border-radius: var(--lg-r-sm); }
+    .why b:first-child { margin-right: .6em; font-family: var(--lg-mincho); color: var(--lg-ink); }
+    .more { margin: 0 0 12px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .more > summary { padding: 12px 16px; font-size: .8125rem; font-weight: 700; color: var(--lg-ink); cursor: pointer; }
+    .more > summary:hover { color: var(--lg-green); }
+    .more > div { padding: 0 16px 14px; }
+    .qa > summary { font-weight: 500; line-height: 1.8; }
+    .qa > summary b { margin-right: .5em; font-family: var(--lg-en); color: var(--lg-green); }
+    .score { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .score { grid-template-columns: minmax(0, 1fr); } }
+    .score .box, .score fieldset { margin: 0; }
+    .res { margin: 0 0 14px; }
+    .res dt { font-size: .75rem; color: var(--lg-text-sub); }
+    .res dd { margin: 2px 0 0; font-size: .875rem; line-height: 1.8; }
+    .res dd b { font-family: var(--lg-en); font-size: 1.35rem; color: var(--lg-ink); }
+    /* ---- フローチャート（fc）：縁の太いバーは使わない（問いは白地＋細線、手順は薄塗り） ---- */
+    .fc { margin: 0 0 20px; padding: 18px 20px 14px; background: var(--lg-white); border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r); }
+    .fc [hidden] { display: none !important; }
+    .fc__cap { display: block; margin-bottom: 12px; }
+    .fc__cap b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .fc__cap span { display: block; margin-top: 2px; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); overflow-wrap: anywhere; }
+    .fc a { color: var(--lg-blue); }
+
+    .fc__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .fc__col { min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+    .fc__head { margin: 0 0 10px; padding: 4px 8px; font-size: .75rem; font-weight: 700; line-height: 1.5; color: var(--lg-ink); background: var(--lg-paper2); border-radius: var(--lg-r-xs); }
+    .fc__sublab { margin: 14px 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); }
+    .fc__sublab:first-of-type { margin-top: 0; }
+    .fc__entlab { margin: 0 0 6px; font-size: .75rem; font-weight: 700; color: var(--lg-ink); text-align: center; }
+    .fc__entry { container-type: inline-size; }
+    .fc__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+
+    .fc__q, .fc__box { position: relative; padding: 8px 10px; font-size: .78125rem; line-height: 1.6; border-radius: var(--lg-r-sm); overflow-wrap: anywhere; }
+    .fc__q { font-weight: 700; color: var(--lg-ink); text-align: center; background: var(--lg-white); border: 1px solid var(--lg-line); border-radius: 16px; }
+    .fc__q small { display: block; font-weight: 400; font-size: .6875rem; color: var(--lg-text-sub); }
+    .fc__box { color: var(--lg-text); background: color-mix(in srgb, var(--lg-green-lt) 9%, var(--lg-white)); border: 1px solid color-mix(in srgb, var(--lg-green-lt) 26%, var(--lg-white)); }
+    .fc__box--x { background: var(--lg-paper2); border-color: var(--lg-line); }
+    .fc__box--info { background: var(--lg-white); border-style: dashed; border-color: var(--lg-line); }
+    .fc__box--info + .fc__box--info { margin-top: 6px; }
+    .fc__t { font-weight: 700; color: var(--lg-ink); }
+    .fc__cls { font-family: var(--lg-en); font-weight: 600; font-size: .75rem; color: var(--lg-green); white-space: nowrap; }
+    .fc__sub { display: block; font-size: .6875rem; line-height: 1.6; color: var(--lg-text-sub); }
+
+    /* 線：色と太さは1つ。縦の線は必ず箱の端から箱の端まで届かせる
+       --tx＝縦の線の位置。問いのある列は「問いの箱の中心」、箱だけの列は真ん中 */
+    .fc { --ln: color-mix(in srgb, var(--lg-text-sub) 80%, var(--lg-white)); --hw: 72px; --tx: 50%; }
+    .fc__trunk { --tx: calc((100% - var(--hw)) * .235); }
+    .fc__br, .fc__alt { --tx: 50%; }
+    .fc__arrow { position: relative; min-height: 30px; margin: 0 0 0 calc(var(--tx) - 1px); padding: 5px 0 9px 12px; font-size: .6875rem; line-height: 1.5; color: var(--lg-text); border-left: 2px solid var(--ln); }
+    .fc__arrow::after { content: ""; position: absolute; left: -6px; bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__arrow span:empty { display: none; }
+
+    /* 問い → 横の線（上に「はい」）→ 箱。問いの箱は行の高さいっぱいに伸ばし、下の線とくっつける */
+    .fc__qrow { display: grid; grid-template-columns: calc((100% - var(--hw)) * .47) minmax(0, 1fr); }
+    .fc__qrow > .fc__q { display: flex; flex-direction: column; justify-content: center; }
+    .fc__side { position: relative; display: flex; align-items: center; min-width: 0; }
+    .fc__side > .fc__box { flex: 1; min-width: 0; }
+    .fc__yes { position: relative; flex: none; width: var(--hw); align-self: center; height: 0; text-align: center; font-size: .6875rem; line-height: 1.35; color: var(--lg-text); }
+    .fc__yes > span { word-break: keep-all; position: absolute; left: 1px; right: 1px; bottom: 5px; letter-spacing: 0; }
+    .fc__yes::before { content: ""; position: absolute; left: 0; right: 2px; top: -1px; border-top: 2px solid var(--ln); }
+    .fc__yes::after { content: ""; position: absolute; right: 0; top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); }
+    @container (max-width: 330px) {
+      .fc__trunk { --tx: 22px; }
+      .fc__trunk > .fc__arrow { margin-left: 21px; }
+      .fc__qrow { grid-template-columns: minmax(0, 1fr); }
+      .fc__side { display: block; margin-left: 21px; padding: 4px 0 4px 26px; }
+      .fc__side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--ln); }
+      .fc__qrow--end > .fc__side::before { bottom: auto; height: 39px; }
+      .fc__yes > span { position: static; }
+      .fc__yes { display: block; width: auto; height: 19px; padding: 0; text-align: left; white-space: nowrap; }
+      .fc__yes::before { left: -26px; right: auto; width: 24px; top: 33px; }
+      .fc__yes::after { left: -8px; right: auto; top: 29px; }
+    }
+
+    @container (max-width: 170px) {
+      .fc__group { padding-left: 4px; padding-right: 4px; }
+      .fc__side { padding-left: 20px; }
+      .fc__yes::before { left: -20px; width: 18px; }
+      .fc__side .fc__cls { white-space: normal; }
+    }
+
+    /* 2つとも確かめる問い・入口の行き先：枠で囲む */
+    .fc__group { padding: 6px 8px 8px; border: 1px solid var(--lg-line); border-radius: var(--lg-r-sm); background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__group > .fc__or { margin-bottom: 6px; }
+    .fc__group > .fc__qrow + .fc__qrow { margin-top: 10px; }
+
+    /* 入口 → 日本・米国の列へ2つに分かれる線 */
+    .fc__fork { position: relative; height: 46px; }
+    .fc__fork::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 22px; border-left: 2px solid var(--ln); }
+    .fc__fork::after { content: ""; position: absolute; left: calc(25% - 5px); right: calc(25% - 5px); top: 22px; bottom: 0; border: 2px solid var(--ln); border-bottom: 0; }
+    .fc__to { display: none; }
+    .fc__fork em { display: none; font-style: normal; }
+    .fc__fork i { position: absolute; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    .fc__fork i:first-of-type { left: calc(25% - 9px); }
+    .fc__fork i:last-of-type { right: calc(25% - 9px); }
+    .fc__fork span { position: absolute; left: calc(50% + 12px); top: 2px; font-size: .6875rem; color: var(--lg-text); white-space: nowrap; }
+
+    /* 枝分かれ：広いときは横に2つ、狭いときは左の線から順に枝を出す */
+    .fc__splitw { container-type: inline-size; }
+    .fc__split { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+    .fc__split::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; height: 16px; border-left: 2px solid var(--ln); }
+    .fc__br { position: relative; min-width: 0; display: flex; flex-direction: column; }
+    .fc__brlab { position: relative; margin: 0; padding: 10px 0 12px; font-size: .6875rem; font-weight: 700; line-height: 1.4; color: var(--lg-text); text-align: center; }
+    .fc__brlab span { position: relative; z-index: 1; padding: 0 6px; background: var(--lg-white); }
+    .fc__brlab::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 4px; border-left: 2px solid var(--ln); }
+    .fc__brlab::after { content: ""; position: absolute; left: calc(50% - 5px); bottom: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--ln); }
+    .fc__br::before { content: ""; position: absolute; top: -1px; border-top: 2px solid var(--ln); left: 50%; right: -5px; }
+    .fc__br:last-child::before { left: -5px; right: 50%; }
+    @container (max-width: 270px) {
+      .fc__split { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 0; }
+      .fc__split::before { display: none; }
+      .fc__br, .fc__br:last-child { padding: 4px 0 6px 30px; }
+      .fc__br::before, .fc__br:last-child::before { top: 0; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 2px solid var(--ln); }
+      .fc__br:last-child::before { bottom: auto; height: 42px; }
+      .fc__brlab { padding: 0; height: 20px; text-align: left; }
+      .fc__brlab span { padding: 0; background: none; }
+      .fc__brlab::before { left: -13px; width: 11px; top: 36px; bottom: auto; border-left: 0; border-top: 2px solid var(--ln); }
+      .fc__brlab::after { left: -8px; bottom: auto; top: 32px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid var(--ln); border-right: 0; }
+    }
+    .fc__brin { min-width: 0; display: flex; flex-direction: column; }
+    .fc__brin > .fc__box + .fc__box { margin-top: 6px; }
+    .fc__col > .fc__box--info { margin-top: 8px; }
+    .fc__col > .fc__box + .fc__box { margin-top: 8px; }
+    .fc__alt { display: flex; flex-direction: column; gap: 6px; padding: 4px 6px 6px; border: 1px dashed var(--lg-line); border-radius: var(--lg-r-sm); }
+    .fc__or { margin: 0; font-size: .6875rem; font-weight: 700; color: var(--lg-text-sub); text-align: center; }
+    .fc__col > .fc__sublab + .fc__box--info { margin-top: 0; }
+    .fc__foot { margin: 10px 0 0; font-size: .6875rem; line-height: 1.7; color: var(--lg-text-sub); }
+
+    @media (max-width: 760px) {
+      .fc { padding: 14px 14px 12px; }
+      .fc--ch .fc__cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .fc--ch .fc__fork { height: 30px; }
+      .fc--ch .fc__fork i { display: none; }
+      .fc--ch .fc__fork::before { left: 21px; height: 22px; }
+      .fc--ch .fc__fork span { left: 34px; }
+      .fc--ch .fc__fork em { display: inline; }
+      .fc--ch .fc__to { display: block; position: relative; height: 30px; margin-left: 21px; padding: 4px 0 0 12px; font-size: .6875rem; color: var(--lg-text); border-left: 2px solid var(--ln); }
+      .fc--ch .fc__to::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+      .fc--ch .fc__fork::after { left: 17px; right: auto; top: auto; border: 5px solid transparent; border-top: 8px solid var(--ln); border-bottom: 0; }
+    }
+    /* 枠の中の枝の札（地の色を付けないと線が文字を貫く）、薬を並べる枠 */
+    .fc__group .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    .fc__alt .fc__brlab span { background: var(--lg-white); }
+    .fc__grid--w { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+    .fc__group .fc__alt .fc__brlab span { background: #f9f8f4; background: color-mix(in srgb, var(--lg-paper2) 35%, var(--lg-white)); }
+    @container (max-width: 270px) { .fc__alt .fc__brlab span, .fc__group .fc__brlab span, .fc__group .fc__alt .fc__brlab span { background: none; } }
+    /* ---- 模式図（通り道・回路・しくみ） ---- */
+    .dgm { margin: 16px 28px 4px; padding: 16px 18px 14px; border: 1px solid var(--lg-line-soft); border-radius: var(--lg-r-sm); }
+    .dgm figcaption b { display: block; font-family: var(--lg-mincho); font-size: .9375rem; color: var(--lg-ink); letter-spacing: .04em; }
+    .dgm figcaption span { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__l { display: grid; grid-template-columns: repeat(var(--dgm-n, 4), minmax(0, 1fr)); gap: 16px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .dgm__c { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+    .dgm__svg { display: block; width: 100%; max-width: 190px; height: auto; }
+    .dgm__c b { font-family: var(--lg-mincho); font-size: .9375rem; line-height: 1.4; color: var(--lg-ink); }
+    .dgm__c span { font-size: .75rem; line-height: 1.6; color: var(--lg-text); }
+    .dgm__c small { font-size: .6875rem; color: var(--lg-text-sub); }
+    .dgm__chip { margin: 4px 0 2px; padding: 2px 12px; font-style: normal; font-weight: 700; font-size: .75rem; color: var(--lg-ink); background: color-mix(in srgb, var(--lg-green-lt) 16%, var(--lg-white)); border-radius: 999px; }
+    .dgm__chip::before { content: attr(data-pre); font-weight: 500; }
+    .dgm__chip.is-hot { color: var(--lg-white); background: var(--lg-ink); }
+    .dgm__svg .ch { fill: var(--lg-paper); stroke: var(--lg-line); stroke-width: 1.2; }
+    .dgm__svg .av { fill: #fff; stroke: var(--lg-green-lt); stroke-width: 1.2; }
+    .dgm__svg .ap { fill: color-mix(in srgb, var(--lg-amber) 30%, #fff); stroke: var(--lg-amber); stroke-width: 1; }
+    .dgm__svg .go { fill: none; stroke: var(--lg-green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .thin { fill: none; stroke: var(--lg-text-faint); stroke-width: 1.4; stroke-linecap: round; }
+    .dgm__svg .fo { fill: var(--lg-green); }
+    .dgm__svg .ri { fill: none; stroke: var(--lg-green); stroke-width: .9; opacity: .6; }
+    .dgm__svg .fib { fill: none; stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg text { font-family: var(--lg-gothic); font-size: 10.5px; letter-spacing: 0; fill: var(--lg-text-sub); }
+    .dgm__svg text.e, .dgm__svg text.e2 { text-anchor: end; }
+    .dgm__svg .blk { fill: none; stroke: var(--lg-ink); stroke-width: 3; stroke-linecap: round; }
+    @media (max-width: 760px) { .dgm { margin: 16px 16px 4px; padding: 14px 12px; } .dgm__l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+    @media (max-width: 760px) {
+      .dgm__l--3 { grid-template-columns: minmax(0, 1fr); }
+      .dgm__l--3 .dgm__c { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 14px; align-content: center; justify-items: start; text-align: left; }
+      .dgm__l--3 .dgm__svg { grid-row: 1 / span 4; }
+    }
+    /* SBT：模式図の肺・管・心臓（dgm の部品に足す） */
+    .dgm__svg text.m { text-anchor: middle; }
+    .dgm__svg .lung { fill: color-mix(in srgb, var(--lg-green-lt) 18%, #fff); stroke: var(--lg-green); stroke-width: 1.4; }
+    .dgm__svg .tube { fill: none; stroke: var(--lg-text-faint); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .dgm__svg .vent { fill: var(--lg-paper2); stroke: var(--lg-text-faint); stroke-width: 1.2; }
+    .dgm__svg .hrt { fill: color-mix(in srgb, var(--lg-danger) 22%, #fff); stroke: var(--lg-danger); stroke-width: 1.4; }
+    .dgm__svg .wet { fill: var(--lg-blue, #3d6fa8); opacity: .8; }
+    .dgm__svg .hrt0 { fill: none; stroke: var(--lg-danger); stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
+  </style>
+</head>
+<body data-lg-root=".." data-lg-desk="呼吸" data-lg-page="SBT と人工呼吸器離脱">
+<div id="lg-header"></div>
+<nav class="tocbar" id="tocbar" aria-label="章へ移動"></nav>
+
+<main>
+  <div class="container">
+    <div id="lg-crumb"></div>
+
+    <div class="lg-pagehead">
+      <span class="lg-pagehead__en" lang="en">Spontaneous breathing trials and liberation from mechanical ventilation</span>
+      <h1 class="lg-pagehead__ttl">SBT と人工呼吸器離脱（Less is more とガイドライン）</h1>
+      <p class="lg-pagehead__sub">
+        なぜ補助を少しずつ減らす前に、まず SBT を試すのか。なぜ「補助なしの SBT のほうが正確」なのに、補助つきで試すと抜管の成功が多いのか。
+        なぜ昇圧薬の「0.1」は再挿管の境目ではないのか。
+        日本と米国・国際のガイドラインを並べて、学ぶ・教えるための1枚です。
+      </p>
+      <hr class="lg-pagehead__rule" />
+    </div>
+
+    <section class="kp1" id="brief" aria-labelledby="brief-ttl">
+      <div class="kp1__hero">
+        <span class="kp1__kicker" lang="en">1-minute brief</span>
+        <h2 class="kp1__ttl" id="brief-ttl">毎日見つけて、短く試す。<br>補助を外すほど抜管後に近いが、転帰が良いとは限らない。</h2>
+        <p class="kp1__lede">SBT と人工呼吸器離脱の考え方は、この3ステップでほぼ説明できます。</p>
+      </div>
+
+      <ol class="kp1__flow">
+        <li><span class="kp1__no">1</span><b>毎日、SAT と SBT をつなげて確かめる</b><span>日本の3学会合同プロトコル（2015）は、SAT（鎮静を止めて目覚めるか）→ SBT 開始安全基準 → SBT の順。離脱プロトコルを、日本（J-SSCG 2020 は成人の敗血症で SBT を含むプロトコル、ARDS 診療 GL 2021 は成人 ARDS。どちらも 2D）も米国（ATS/CHEST 2017、条件付き・低）も弱く勧める。</span></li>
+        <li><span class="kp1__no">2</span><b>補助を少しずつ減らす前に、まず SBT を試す</b><span>日本は1日1回・30分（120分以上は続けない）。30分と120分で抜管と再挿管の割合は変わらなかった（Esteban 1999）。漸減法との比較で一致するのは「SIMV が最良ではなかった」ことだけ。</span></li>
+        <li><span class="kp1__no">3</span><b>どの設定で試すかは、層を分けて考える</b><span>生理学の層：抜管後の負荷に近いのは補助なし（CPAP 0・T ピース）。アウトカムの層：初回 SBT は圧補助 5〜8 cmH<sub>2</sub>O を米国が条件付きで勧め（ATS/CHEST 2017）、AARC 2024 は PS 8 以下はあってもなくてもよいとする。日本は CPAP 5 以下（PS 5 以下）か T ピース。</span></li>
+      </ol>
+
+      <figure class="dgm" id="dgmSbt"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="dgmA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" fill="#286858" style="fill:var(--lg-green)"/></marker><marker id="dgmAs" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#93A09A" style="fill:var(--lg-text-faint)"/></marker></defs></svg><figcaption><b>補助を外すほど、抜管後の負荷に近づく。ただし、それで転帰が良くなるとは限らない</b><span>模式図。上の段は生理学の層：抜管後の吸気の努力・仕事量を最もよく再現するのは補助なしの SBT（CPAP 0・T ピース）で、圧補助は小さく見積もる（Sklar 2017 のメタ解析、GLOBAL WEAN 2024 の RCT〔ランダム化クロスオーバー〕）。下の補足はアウトカムの層：初回 SBT を圧補助 5〜8 cmH<sub>2</sub>O で行うと抜管の成功が多いという RCT・メタ解析があり（ATS/CHEST 2017・Burns 2024）、高リスクの患者を集めた RCT では、主要評価項目の28日間の人工呼吸なしの日数に差がなかった（Thille 2022）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="圧補助つきの SBT の模式図。呼吸器が吸気を補助するので、患者が自分で吸う分は小さい"><ellipse class="lung" cx="48" cy="112" rx="28" ry="38"/><ellipse class="lung" cx="112" cy="112" rx="28" ry="38"/><path class="tube" d="M80 70L60 88M80 70L100 88"/><rect class="vent" x="56" y="4" width="48" height="18" rx="4"/><text x="80" y="17" class="m">呼吸器</text><path class="tube" d="M80 22V70"/><path class="go" d="M66 40V56" marker-end="url(#dgmA)"/><path class="thin" d="M94 30V62" marker-end="url(#dgmAs)"/><text x="62" y="52" class="e">自分</text><text x="98" y="48">補助</text></svg><b>圧補助つき</b><span>PS 5〜8 cmH<sub>2</sub>O（PEEP あり・なし）</span><em class="dgm__chip" data-pre="抜管後と比べた負荷：">小さく見える</em><small>ただし抜管の成功は多い（RCT・メタ解析）</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="補助なしの SBT の模式図。T ピースか CPAP 0 で、患者が自分の力だけで吸う"><ellipse class="lung" cx="48" cy="112" rx="28" ry="38"/><ellipse class="lung" cx="112" cy="112" rx="28" ry="38"/><path class="tube" d="M80 70L60 88M80 70L100 88"/><path class="tube" d="M56 22H104M80 22V70"/><text x="80" y="14" class="m">T ピース・CPAP 0</text><path class="go" d="M66 30V64" marker-end="url(#dgmA)"/><text x="62" y="50" class="e">自分</text></svg><b>補助なし</b><span>CPAP 0・T ピース</span><em class="dgm__chip" data-pre="抜管後と比べた負荷：">ほぼ同じ</em><small>近いことと、転帰が良いことは別</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="抜管後の模式図。チューブがなく、患者が自分の力だけで吸う"><ellipse class="lung" cx="48" cy="112" rx="28" ry="38"/><ellipse class="lung" cx="112" cy="112" rx="28" ry="38"/><path class="tube" d="M80 70L60 88M80 70L100 88"/><path class="tube" d="M80 26V70"/><text x="80" y="16" class="m">抜管後</text><path class="go" d="M66 30V64" marker-end="url(#dgmA)"/><text x="62" y="50" class="e">自分</text></svg><b>抜管後</b><span>チューブを抜いたあと</span><em class="dgm__chip" data-pre="抜管後と比べた負荷：">これが基準</em><small>ここで初めて出る問題もある（上気道・WIPO）</small></li></ol></figure>
+
+      <div class="kp1__traps">
+        <p class="kp1__traps-ttl">落とし穴 3つ</p>
+        <ul>
+          <li><b>「補助なしのほうが良い」は生理学の層の話</b>：抜管後の負荷をよく再現するのは補助なし。ところが抜管の成功は、PS のほうが T ピースより多かった（Burns 2024 のネットワークメタ解析、RR 1.06、確実性 高）。高リスクの患者を集めた RCT では、主要評価項目の28日間の人工呼吸なしの日数に差がなかった（Thille 2022）。</li>
+          <li><b>ノルアドレナリン 0.1 µg/kg/min は再挿管の境目ではない</b>：PROMIZING 試験の手順で、登録したあと「離脱の評価に進んでよい」とした線（超えた人も登録された）。日本の3学会プロトコルの SBT 開始安全基準は 0.05 µg/kg/min 以下で、もっと保守的。</li>
+          <li><b>Esteban 1995・Brochard 1994 は SBT の設定の比較ではない</b>：最初の2時間の SBT に失敗した患者で、そのあと補助をどう減らすかを比べた試験。「SBT は PS か T ピースか」の根拠には使えない。</li>
+        </ul>
+      </div>
+
+      <details class="kp1__talk">
+        <summary>話す原稿（約3分）</summary>
+        <div class="ex" style="margin:12px 0 0">
+          <div class="ex__bar"><span>3分レクチャー用</span><button type="button" class="copybtn">コピー</button></div>
+<pre>人工呼吸器からの離脱は、毎日見つけて、短く試す、が基本です。そして、補助を外すほど抜管後に近づくが、それで転帰が良くなるとは限らない、という2つの層を分けて考えます。
+
+まず、毎日見つけること。日本の3学会合同プロトコルは、鎮静薬を止めて目覚めるかを見る SAT に成功したら、SBT を始めてよいかを5つの基準で確かめ、満たせば SBT に進みます。満たさなければ原因を探して翌日また評価します。SAT では鎮静薬を止めても、痛み止めは続けます。離脱をプロトコルで進めることは、日本の敗血症と ARDS のガイドラインも、米国の ATS/CHEST 2017 も弱く勧めています。カナダの Choosing Wisely は、SAT と SBT をつなげた毎日の評価をせずに人工呼吸を続けないこと、と書いています。
+
+次に、短く試すこと。補助を少しずつ減らす漸減法と比べた昔の試験は、結果が分かれました。ただしどちらも、最初の SBT に失敗した患者が対象です。SBT の長さは、30分と120分で抜管と再挿管の割合が変わりませんでした。日本のプロトコルも1日1回、30分で、120分以上は続けません。1日1回と複数回でも、差は示されていません。
+
+そして、どの設定で試すか。ここで層を分けます。生理学の層では、CPAP 0 や T ピースの補助なしの SBT が、抜管後の吸う努力をいちばんよく再現します。圧補助 7 では小さく見積もりました。ところがアウトカムの層では、初回の SBT を圧補助で行うと抜管の成功が多いというランダム化比較試験とメタ解析があり、米国の ATS/CHEST は圧補助 5から8を条件付きで勧めています。一方、高リスクの患者を集めた試験では、主な評価項目に差がありませんでした。米国呼吸療法学会の AARC 2024 は、8以下の圧補助はあってもなくてもよい、としています。日本のプロトコルは CPAP 5以下、圧補助 5以下、または T ピースです。
+
+補助を外すと、胸の中が陰圧になり、左室の負担が増えます。受け止めきれないと離脱で肺水腫が起きます。COPD、心臓の病気、肥満がある人では起きやすく、AARC はこうした人こそ補助つきの SBT が合うかもしれない、と研究課題に挙げています。
+
+最後に、昇圧薬の 0.1 という数字は、ある試験の手順で離脱の評価に進む線で、再挿管の境目ではありません。日本の基準は 0.05 以下です。どちらも、この量までなら安全という意味ではありません。
+
+Less is more は、補助を外し切ることではありません。余計な段階を挟まず、毎日、短く試す。そして、どの層の話をしているかを分けることです。</pre>
+        </div>
+      </details>
+    </section>
+
+    <div class="notice">
+      <b>このページは学習用の要約です。</b>抜管の判断は、施設のプロトコルとチームで行ってください。患者ごとに「抜管できる・できない」を出すものではありません。薬の量は日本の添付文書に従います。
+    </div>
+
+    <details class="more abbr" id="abbr"><summary>略語の一覧（正式名称）</summary><div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>略語</th><th>正式名称</th><th>日本語</th></tr></thead>
+        <tbody>
+          <tr><td>SAT・SBT</td><td>spontaneous awakening trial・spontaneous breathing trial</td><td>自発覚醒トライアル・自発呼吸トライアル</td></tr>
+          <tr><td>PS・PSV</td><td>pressure support（ventilation）</td><td>圧支持（吸気を一定の圧で補助する）</td></tr>
+          <tr><td>PEEP・ZEEP・CPAP</td><td>positive／zero end-expiratory pressure・continuous positive airway pressure</td><td>呼気終末陽圧・呼気終末圧ゼロ・持続気道陽圧</td></tr>
+          <tr><td>FIO2・SpO2</td><td>fraction of inspired oxygen・peripheral oxygen saturation</td><td>吸入酸素濃度・経皮的動脈血酸素飽和度</td></tr>
+          <tr><td>RSBI</td><td>rapid shallow breathing index</td><td>浅く速い呼吸の指標（呼吸数 ÷ 1回換気量〔L〕）</td></tr>
+          <tr><td>NIV・NPPV</td><td>noninvasive ventilation・noninvasive positive pressure ventilation</td><td>非侵襲的（陽圧）換気。マスクでの換気</td></tr>
+          <tr><td>HFNC・NHFT</td><td>high-flow nasal cannula・nasal high-flow therapy</td><td>高流量鼻カニュラ酸素（経鼻高流量療法）</td></tr>
+          <tr><td>WIPO</td><td>weaning-induced pulmonary oedema</td><td>離脱で起きる肺水腫</td></tr>
+          <tr><td>PTP</td><td>pressure–time product</td><td>圧時間積。食道内圧から求める、吸う努力の量</td></tr>
+          <tr><td>RASS</td><td>Richmond Agitation-Sedation Scale</td><td>鎮静・興奮の深さの尺度</td></tr>
+          <tr><td>NAD・DOA・DOB</td><td>noradrenaline・dopamine・dobutamine</td><td>ノルアドレナリン・ドパミン・ドブタミン</td></tr>
+          <tr><td>SIMV・IMV</td><td>（synchronized）intermittent mandatory ventilation</td><td>（同期式）間欠的強制換気。回数を減らして離脱する方法</td></tr>
+          <tr><td>J-SSCG</td><td>Japanese Clinical Practice Guidelines for Management of Sepsis and Septic Shock</td><td>日本版敗血症診療ガイドライン（対象は敗血症の患者）</td></tr>
+          <tr><td>ATS/CHEST・AARC・ERS</td><td>American Thoracic Society／American College of Chest Physicians・American Association for Respiratory Care・European Respiratory Society</td><td>米国胸部学会と米国胸部医学会・米国呼吸療法学会・欧州呼吸器学会</td></tr>
+          <tr><td>RCT・NMA・RR・OR</td><td>randomized controlled trial・network meta-analysis・relative risk・odds ratio</td><td>ランダム化比較試験・ネットワークメタ解析・相対リスク・オッズ比</td></tr>
+        </tbody></table></div>
+      <p class="derived">推奨の強さの書き方はガイドラインごとに違う。J-SSCG・ARDS 診療 GL は GRADE の 1/2（強い・弱い）と A〜D（確実性）。ATS/CHEST・AARC・ERS は strong／conditional（強い・条件付き）と確実性。3学会プロトコルは手順書で、推奨の強さがない。J-PAD は「＋1B」の形（＋/−が向き、1/2が強さ、A〜C が質）。NPPV ガイドラインはエビデンスレベル I〜VI と推奨度 A〜D。</p>
+    </div></details>
+
+    <ul class="toc" aria-label="目次">
+      <li><a href="#map" data-short="地図"><span class="n">1</span>全体の地図</a></li>
+      <li><a href="#daily" data-short="毎日"><span class="n">2</span>毎日見つける</a></li>
+      <li><a href="#how" data-short="やり方"><span class="n">3</span>SBT のやり方</a></li>
+      <li><a href="#ready" data-short="基準"><span class="n">4</span>開始基準と昇圧薬</a></li>
+      <li><a href="#layers" data-short="補助"><span class="n">5</span>補助あり・なし</a></li>
+      <li><a href="#wipo" data-short="WIPO"><span class="n">6</span>心不全・COPD・肥満</a></li>
+      <li><a href="#after" data-short="抜管後"><span class="n">7</span>抜管と抜管後</a></li>
+      <li><a href="#quiz" data-short="問い"><span class="n">8</span>考えてみる</a></li>
+      <li><a href="#ref" data-short="出典"><span class="n">—</span>出典と版</a></li>
+    </ul>
+
+    <section class="sec" id="map">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">The map</span><span class="lg-secttl__jp">全体の地図</span></div>
+      <p class="lede">日本も米国・国際も、<b>鎮静を減らし、毎日見つけ、SBT で試し、リスクに備えて抜管する</b>流れです。違うのは<b>SBT の設定</b>（日本は CPAP 5 以下・PS 5 以下か T ピース、米国は初回は圧補助 5〜8）と、<b>抜管後の支え</b>（日本の J-SSCG 2020 は成人の敗血症で NIV か HFNC をまとめて弱く勧める〔2B〕。米国の ATS/CHEST 2017 は高リスクに NIV を強く勧める）です。</p>
+      <!--FLOW:map--><figure class="fc fc--ch" id="fcMap"><figcaption class="fc__cap"><b>毎日見つけて、短く試し、リスクに備えて抜く</b><span>日本と米国・国際を並べた。推奨の強さは各ガイドラインの表記（J-SSCG・ARDS GL は GRADE の 1/2・A〜D、ATS/CHEST・AARC・ERS は 強い／条件付き と確実性）。</span></figcaption><div class="fc__cols"><div class="fc__col fc__col--jp fc__trunk"><p class="fc__head">日本（3学会合同 人工呼吸器離脱プロトコル 2015）</p><div class="fc__qrow"><div class="fc__q"><span>SAT を見合わせる状態に当てはまる？</span><small>興奮が続き鎮静薬を増量中・筋弛緩薬を使用中・24時間以内の新たな不整脈や心筋虚血・痙攣やアルコール離脱で持続鎮静中・頭蓋内圧の上昇・医師の判断</small></div><div class="fc__side"><span class="fc__yes"><span>当てはまる</span></span><div class="fc__box fc__box--info"><span class="fc__t">SAT を見合わせる</span></div></div></div><div class="fc__arrow"><span>当てはまらない</span></div><div class="fc__box"><span class="fc__t">SAT（自発覚醒トライアル）</span><span class="fc__sub">鎮静薬を中止か減量（鎮痛薬は変えない）。30分〜4時間観察</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>SAT 成功基準を満たす？</span><small>RASS −1〜0 で、中止して30分以上たっても興奮・頻呼吸・SpO<sub>2</sub> 低下・新たな不整脈などがない</small></div><div class="fc__side"><span class="fc__yes"><span>満たさない</span></span><div class="fc__box fc__box--info"><span class="fc__t">鎮静薬を再開し、翌日また評価</span></div></div></div><div class="fc__arrow"><span>満たす</span></div><div class="fc__qrow"><div class="fc__q"><span>SBT 開始安全基準①〜⑤をすべて満たす？</span><small>原疾患の改善があり、①酸素化 ②血行動態 ③吸気努力 ④呼吸パターン ⑤全身状態。数字は4章の表</small></div><div class="fc__side"><span class="fc__yes"><span>満たさない</span></span><div class="fc__box fc__box--info"><span class="fc__t">鎮静薬を再開。原因を探して対策し、翌日また評価</span></div></div></div><div class="fc__arrow"><span>満たす</span></div><div class="fc__box"><span class="fc__t">SBT を1日1回</span><span class="fc__sub">F<sub>I</sub>O<sub>2</sub> ≦0.5、CPAP ≦5 cmH<sub>2</sub>O（PS ≦5 cmH<sub>2</sub>O）か T ピースで30分（120分以上は続けない）</span></div><div class="fc__arrow"><span></span></div><div class="fc__qrow"><div class="fc__q"><span>SBT 成功基準を満たす？</span><small>呼吸数 &lt;30・酸素化が開始前より明らかに下がらない・心拍数 &lt;140・呼吸促迫の徴候がない など</small></div><div class="fc__side"><span class="fc__yes"><span>満たさない</span></span><div class="fc__box fc__box--info"><span class="fc__t">SBT 前の設定に戻す</span><span class="fc__sub">人工呼吸と鎮静薬を再開し、原因を検討</span></div></div></div><div class="fc__arrow"><span>満たす</span></div><div class="fc__box"><span class="fc__t">再挿管のリスクを3群に分けて抜管</span><span class="fc__sub">超高・高・低リスク。上気道狭窄の危険因子があればカフリークテストで評価（抜管の必須項目ではない）。超高リスクは必要に応じて抜管前のステロイドも考える</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">抜管後に予防的 NIV か HFNC</span> <span class="fc__cls">2B</span><span class="fc__sub">J-SSCG 2020 CQ9-6（成人の敗血症。通常の酸素療法と比べて）。リスク別の評価はしていない</span></div><p class="fc__foot">3学会プロトコルは推奨の強さのない手順書で、15歳以上が対象。原図（フローチャート）の流れを短くし、不適合のときの行き先を右の箱にまとめた。SBT の時間は、原図では「30分～2時間以内の観察」、本文（p.5）では30分（120分以上は続けない）で、この図は本文に合わせた。最後の箱だけ J-SSCG 2020 から足した。離脱プロトコルそのものは、J-SSCG 2020 CQ9-5（成人の敗血症で SBT を含むプロトコル）と ARDS 診療ガイドライン 2021 CQ27（成人 ARDS でプロトコル化された離脱）が、どちらも弱く勧める（2D）。</p></div><div class="fc__col fc__col--us"><p class="fc__head">米国・国際（ATS/CHEST 2017・AARC 2024 ほか）</p><div class="fc__box"><span class="fc__t">鎮静を減らすプロトコル</span> <span class="fc__cls">条件付き・低</span><span class="fc__sub">どのプロトコルが良いかは決められない。Choosing Wisely Canada は SAT と SBT をつなげた毎日の評価を名指しする</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">離脱プロトコルで、準備ができた人を見つける</span> <span class="fc__cls">条件付き・低</span><span class="fc__sub">人の手でもコンピュータでもよい</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">初回 SBT は圧補助 5〜8 cmH<sub>2</sub>O で</span> <span class="fc__cls">条件付き・中</span><span class="fc__sub">T ピース・CPAP より。AARC 2024 は PS ≦8 cmH<sub>2</sub>O はあってもなくてもよい（条件付き・中）、RSBI は不要（条件付き・中）</span></div><div class="fc__arrow"><span>合格</span></div><div class="fc__box"><span class="fc__t">抜管後喘鳴の高リスクはカフリークテスト</span> <span class="fc__cls">条件付き・非常に低</span><span class="fc__sub">不合格で、ほかは抜管できるなら、抜管の4時間以上前に全身ステロイド（条件付き・中）。危険因子は7章</span></div><div class="fc__arrow"><span></span></div><div class="fc__box"><span class="fc__t">抜管失敗の高リスクは、抜管直後から予防的 NIV</span> <span class="fc__cls">強い・中</span><span class="fc__sub">ATS/CHEST 2017。同じ年の ERS/ATS 2017 は条件付き・低で、高リスクでない人には予防的 NIV を使わない（条件付き・非常に低）。手術以外で低〜中リスクなら、ERS 2022 は通常の酸素より HFNC（条件付き・低）</span></div><p class="fc__foot">1枚の原図はない。ATS/CHEST 2017 の推奨（対象はどれも人工呼吸 24時間超の急性期の成人）を順に並べ、AARC 2024・ERS/ATS 2017・ERS 2022 の推奨を書き足した。Q4（早期離床を目指すリハビリのプロトコル、条件付き・低）は SBT の手順ではないので省いた。</p></div></div></figure><!--/FLOW:map-->
+    </section>
+
+    <section class="sec" id="daily">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Find them every day</span><span class="lg-secttl__jp">毎日見つける</span></div>
+      <p class="why"><b>なぜ</b>深い鎮静のままでは、自分で呼吸できるかを試せない。離脱できる人を見落とす日が1日あれば、人工呼吸が1日延びる。<b>鎮静を止める試し（SAT）と呼吸の試し（SBT）を毎日つなげる</b>。</p>
+      <div class="box">
+        <h3>ガイドライン <span class="en">JP · US</span></h3>
+        <ul class="kp">
+          <li><b>日本</b>：SBT を含むウィーニングのプロトコルを弱く勧める（J-SSCG 2020 CQ9-5、2D、成人の敗血症。初回の SBT についての検討で、何度も失敗している患者は検討できていない。最新の J-SSCG 2024 は離脱を扱わない）。成人の ARDS で、プロトコルに沿った離脱を弱く勧める（ARDS 診療 GL 2021 CQ27、2D。ARDS だけの RCT はなく、根拠は 24時間以上の人工呼吸の成人の RCT 13件）。毎日の鎮静中断か浅い鎮静のプロトコルをルーチンに（J-PAD 2014 CQ12、＋1B）。</li>
+          <li><b>日本の手順</b>：3学会合同プロトコル（2015）は SAT → SBT の順につなげる。SAT は鎮静薬を中止か減量し、鎮痛薬は変えない。30分〜4時間観察し、RASS −1〜0 で、30分以上たっても興奮・頻呼吸（35回/分以上が5分以上）などがなければ成功。</li>
+          <li><b>米国</b>：離脱プロトコル（条件付き・低）と、鎮静を減らすプロトコル（条件付き・低）を勧める（ATS/CHEST 2017。対象は人工呼吸 24時間超の急性期の成人）。どのプロトコルが良いかは決められない。</li>
+          <li><b>Choosing Wisely Canada</b>：「SAT と SBT をつなげた、自発呼吸の能力の毎日の評価をせずに、侵襲的な人工呼吸を続けない」（項目3）。米国の 2014 年の版（項目4）は鎮静の話。SCCM の追加リスト（The Next Five、項目2）は、臨床上の必要がないのに離脱を遅らせないこととし、SAT・SBT と離脱プロトコルを一貫して行っていない場合を挙げる。</li>
+          <li><b>離脱の遅れ</b>：50か国 5,869人の WEAN SAFE では、離脱の開始の遅れと深い鎮静が、離脱の失敗と独立に関連した（ここでの「失敗」は SBT の失敗ではなく、挿管中の死亡・離脱前の転院・90日目にまだ人工呼吸中）。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：補助を少しずつ減らす方法（漸減法）との比較</summary><div>
+        <ul class="kp">
+          <li><b>Esteban 1995</b>：PSV を減らしていく方法と比べて 2.05倍（95% CI 1.04〜4.04）、IMV と比べて 2.83倍（1.36〜5.89）、1日1回の SBT のほうが抜管に至りやすかった（比は rate ratio）。1日1回と1日に何回も試す方法では差がなかった（31例と33例の小さな比較）。</li>
+          <li><b>Brochard 1994</b>：結果は逆で、離脱の失敗が最も少なかったのは PSV を減らす方法だった（23%。T ピース 43%、SIMV 42%、p=0.05）。</li>
+          <li><b>2つで一致するのは</b>「SIMV が最良ではなかった」ことだけ（本書）。どちらも、最初の2時間の SBT に耐えられなかった患者で、そのあと補助をどう減らすかを比べた試験。著者は「約3倍速く」と書くが、数字は抜管に至る率の比（rate ratio）で、かかった時間そのものの比ではない。</li>
+          <li><b>日本</b>：ARDS 診療 GL 2021 CQ27 は Daily SBT・自動ウィーニングなどをプロトコルとみなし、どの方法が優れるかは不明とした。</li>
+          <li><b>失敗したあと</b>：ATS/CHEST 2017 の SBT の推奨は初回の SBT についてで、失敗したあとの換気のしかたは扱わない（推奨の注記）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <section class="sec" id="how">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">How to run an SBT</span><span class="lg-secttl__jp">SBT のやり方</span></div>
+      <p class="why"><b>なぜ</b>SBT は「人工呼吸の補助がない状態に耐えられるか」を見る試験（3学会プロトコル）。長く・何度も試しても、見分ける力はほとんど上がらない。<b>短く、1日1回で十分</b>。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>項目</th><th>日本（3学会合同プロトコル 2015）</th><th>米国（ATS/CHEST 2017・AARC 2024）</th></tr></thead>
+        <tbody>
+          <tr><td>圧の設定</td><td>CPAP ≦5 cmH<sub>2</sub>O（PS ≦5 cmH<sub>2</sub>O）か T ピース<span class="sub">ARDS 診療 GL 2021 は推奨ではない記述として「本邦では PEEP 5・PS 5 cmH<sub>2</sub>O で少なくとも30分の観察で抜管することが一般的」</span></td><td>初回 SBT は圧補助 5〜8 cmH<sub>2</sub>O を勧める（ATS/CHEST、条件付き・中）。PS ≦8 cmH<sub>2</sub>O はあってもなくてもよい（AARC、条件付き・中）</td></tr>
+          <tr><td>PEEP</td><td>CPAP ≦5 cmH<sub>2</sub>O の中で</td><td>推奨なし。auto-PEEP のある閉塞性疾患ではトリガーを良くしうるが、PEEP だけを調べた試験はない（AARC）</td></tr>
+          <tr><td>酸素</td><td>FIO<sub>2</sub> ≦0.5</td><td>SBT 中に FIO<sub>2</sub> を上げない（AARC、条件付き・非常に低）</td></tr>
+          <tr><td>時間</td><td>30分（120分以上は続けない）<span class="sub">本文の別の所とフローチャートは「30分から2時間」</span></td><td>推奨なし。AARC の定義では、ふつう 30〜120分</td></tr>
+          <tr><td>回数・時刻</td><td>1日1回</td><td>毎日決まった手順で評価し、適していれば正午までに SBT（AARC、条件付き・非常に低）</td></tr>
+          <tr><td>RSBI</td><td>開始安全基準に RSBI &lt;105（4章）</td><td>SBT に進むかの判断に RSBI は不要（AARC、条件付き・中）</td></tr>
+          <tr><td>成功基準</td><td>呼吸数 &lt;30、酸素化が開始前より明らかに下がらない（例：SpO<sub>2</sub> ≧94%、PaO<sub>2</sub> ≧70 mmHg）、心拍数 &lt;140、新たな不整脈・心筋虚血がない、過度の血圧上昇がない、呼吸促迫の徴候がない</td><td>このページで扱わない（ATS/CHEST・AARC の推奨の行にない）</td></tr>
+        </tbody></table></div>
+      <p class="derived">3学会プロトコルの成功基準の SpO<sub>2</sub>・PaO<sub>2</sub> は「たとえば」の例示（パブリックコメントで絶対値から書き直された）。米国の2つの GL は、SBT の時間の推奨を出していない。ATS/CHEST の根拠の試験は 30分〜2時間・圧補助 5・7・8 cmH<sub>2</sub>O か自動チューブ補正（ATC）だった。</p>
+      <div class="box">
+        <h3>時間と回数の根拠 <span class="en">RCT</span></h3>
+        <ul class="kp">
+          <li><b>30分と120分</b>：526人で、抜管 87.8% 対 84.8%（p=0.32）、48時間以内の再挿管 13.5% 対 13.4%、院内死亡 19% 対 18%（Esteban 1999）。もう1つの試験（Perren 2002）は両群とも PSV 7 cmH<sub>2</sub>O で行った。</li>
+          <li><b>1日1回と複数回</b>：差はなかったが、33例と 31例の小さな比較で、同じだと証明されたわけではない（Esteban 1995）。</li>
+          <li><b>実際のやり方</b>：19か国 142 ICU の最初の SBT 930件では、PS＋PEEP 49.1%、T ピース 25.4%、CPAP 10.8%、PEEP なしの PS 9.5%（Burns 2021、観察研究）。</li>
+          <li><b>慣習の部分</b>：PS 5〜8 は ATS/CHEST の推奨の値。PEEP 5 や FIO<sub>2</sub> 0.4 という組み合わせは慣習の要素が大きい（本書）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="ready">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Readiness and vasopressors</span><span class="lg-secttl__jp">開始基準と昇圧薬</span></div>
+      <p class="why"><b>なぜ</b>「まだ早い」と先送りする理由は、酸素・昇圧薬・呼吸の弱さに集まる。基準を決めておけば、<b>毎日の判断が「試してよいか」の確認になる</b>。基準の値は、根拠の強さより「どこで線を引いたか」の違い。</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>項目</th><th>日本（3学会 SBT 開始安全基準 2015）</th><th>国際（PROMIZING 試験の登録手順 2022）</th></tr></thead>
+        <tbody>
+          <tr><td>酸素化</td><td>FIO<sub>2</sub> ≦0.5 かつ PEEP ≦8 cmH<sub>2</sub>O で SpO<sub>2</sub> &gt;90%</td><td>FIO<sub>2</sub> ≦0.4（40%）かつ PEEP ≦8 cmH<sub>2</sub>O で SpO<sub>2</sub> ≧90%</td></tr>
+          <tr><td>pH</td><td>&gt;7.25（呼吸性アシドーシスがない）</td><td>≧7.32</td></tr>
+          <tr><td>昇圧薬</td><td>少量は許容：NAD ≦0.05・DOA ≦5・DOB ≦5 µg/kg/min</td><td>ノルアドレナリン換算 ≦0.1 µg/kg/min</td></tr>
+          <tr><td>循環</td><td>心拍数 ≦140、急性の心筋虚血・重篤な不整脈がない</td><td>1段目の登録基準で、血行動態が不安定でないこと（細目は補足資料。このページで扱わない）</td></tr>
+          <tr><td>呼吸</td><td>1回換気量 &gt;5 mL/kg、分時換気量 &lt;15 L/分、RSBI &lt;105、補助筋の過剰な使用・シーソー呼吸がない</td><td>先に PS 5〜20 cmH<sub>2</sub>O（合計の圧 ≦30）を30分以上試し、次に CPAP 0 で2分、RSBI ≦100 かつ SpO<sub>2</sub> ≧90%</td></tr>
+          <tr><td>全身状態</td><td>発熱がない、重篤な電解質異常・重篤な貧血・重篤な体液過剰がない（数値は書かない）</td><td>1段目の登録基準（このページで扱わない）</td></tr>
+          <tr><td>そのあと</td><td>SBT（CPAP ≦5・PS ≦5 か T ピース、30分）</td><td>SBT（T ピースか CPAP 0、FIO<sub>2</sub> 40%、30〜120分）に合格したら抜管</td></tr>
+        </tbody></table></div>
+      <p class="derived">PROMIZING の登録手順は、PAV+ と PSV を比べる RCT に入れる患者を選ぶための5段階（1段目は登録基準）。ガイドラインではなく、手順そのものが RCT で検証されたわけでもない。全段を通った 93例（25%）はランダム化されずに抜管された（Brault 2022）。本体の RCT では、離脱までの日数は PAV+ 7.3日 対 PSV 6.8日で差がなかった（Bosma 2025）。日本の基準一覧で「許容」、本文では「容認」と書かれている。</p>
+      <div class="box">
+        <h3>昇圧薬を使っていても <span class="en">observational</span></h3>
+        <ul class="kp">
+          <li><b>0.1 は登録したあとの線</b>：PROMIZING の3段目（離脱の一般基準）で「離脱の評価に進んでよい」とした線。超えた人も登録され、「まだ離脱の準備ができていない群」としてランダム化された。再挿管が増える境目として決めた値ではない。</li>
+          <li><b>敗血症性ショックの回復期</b>：ノルアドレナリンを使ったまま離脱した 63例（離脱時の平均 0.12±0.10 µg/kg/min）と、使っていない 82例で、再挿管は 19% 対 18.3%（P=1.00）（Teixeira 2008、症例対照研究）。</li>
+          <li><b>肥満の患者</b>：837人のコホートで、抜管時にノルアドレナリンを使っていた人（中央値 0.097 µg/kg/min、実体重あたり）と使っていない人で、再挿管 16% 対 17%（p=0.85）（De Jong 2025）。</li>
+          <li><b>日本</b>：3学会プロトコルは NAD 0.05 µg/kg/min 以下を SBT 開始安全基準とし、国際の試験より保守的。どちらも観察研究のため、「この量までは安全」とは言えない。</li>
+          <li><b>用量</b>：ここに出てくる量は、研究の対象の範囲と基準の線で、使う量の推奨ではない。用量は日本の添付文書で確かめる。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="layers">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Assisted or unassisted</span><span class="lg-secttl__jp">補助あり・なし（生理学とアウトカム）</span></div>
+      <p class="why"><b>なぜ</b>SBT の目的は「抜管後に耐えられるか」を前もって見ること。だから抜管後の負荷に近い設定ほど、試験としては正確。ただし、<b>正確に見分けることと、患者の転帰が良くなることは別の問い</b>。2つの層を分けて読む。</p>
+      <div class="box">
+        <h3>生理学の層：抜管後の負荷にどれだけ近いか <span class="en">physiology</span></h3>
+        <div class="hbar" role="img" aria-label="1分あたりの吸う努力（PTP、中央値）：CPAP 0 が 291、T ピースが 262、抜管後が 256、PS 7・PEEP 0 が 192">
+          <div class="hbar__row"><span class="hbar__lab">CPAP 0（PS 0・PEEP 0）</span><span class="hbar__track"><span class="hbar__bar s2" style="width:100%"></span></span><span class="hbar__val">291</span></div>
+          <div class="hbar__row"><span class="hbar__lab">T ピース</span><span class="hbar__track"><span class="hbar__bar s2" style="width:90.0%"></span></span><span class="hbar__val">262</span></div>
+          <div class="hbar__row"><span class="hbar__lab">抜管後</span><span class="hbar__track"><span class="hbar__bar s3" style="width:88.0%"></span></span><span class="hbar__val">256</span></div>
+          <div class="hbar__row"><span class="hbar__lab">PS 7・PEEP 0</span><span class="hbar__track"><span class="hbar__bar s1" style="width:66.0%"></span></span><span class="hbar__val">192</span></div>
+        </div>
+        <p class="derived">1分あたりの吸う努力（食道内圧の PTP、cmH<sub>2</sub>O・秒/分、中央値）。100人・500測定、各 SBT は15分。抜管後と差がなかったのは CPAP 0 と T ピース、PS 7・PEEP 0 は小さく見積もった（p&lt;0.001）（GLOBAL WEAN、Capdevila 2024）。</p>
+        <ul class="kp">
+          <li><b>メタ解析</b>：16研究で、抜管後の仕事量・努力・RSBI のすべてで差がなかったのは CPAP 0。T ピースは努力がやや低く出た（Sklar 2017）。</li>
+          <li><b>チューブの抵抗</b>：抜管に成功した 14例で、T ピースの終わりと抜管後の呼吸仕事量は 1.72 対 1.63 J/L で同じ。声門より上の抵抗はチューブの抵抗より小さく、チューブの寄与は総仕事量の約11%（Straus 1998）。</li>
+          <li><b>肥満</b>：抜管後 1.56 J/L に対し、T ピース 1.57・CPAP 0 1.58 は差がなく、陽圧をかけた3条件（PS 7＋PEEP 7、PEEP 7 だけ、PS 7＋PEEP 0）は 0.69〜1.15 J/L と小さく見積もった（Mahul 2016、16例の単施設）。</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>アウトカムの層：抜管がうまくいくか <span class="en">RCT · NMA</span></h3>
+        <ul class="kp">
+          <li><b>米国の推奨</b>：初回 SBT は圧補助 5〜8 cmH<sub>2</sub>O で、T ピース・CPAP より（ATS/CHEST 2017、条件付き・中）。AARC 2024 はその後の試験を加え、PS 8 以下はあってもなくてもよい（条件付き・中）。</li>
+          <li><b>ネットワークメタ解析</b>：40 RCT・6,716人（小児の試験を含む）で、抜管の成功は PS が T ピースより多かった（RR 1.06、95% CI 1.03〜1.09、確実性 高）。再挿管はほとんど差がなかった（RR 1.05、0.91〜1.21、確実性 低）（Burns 2024）。</li>
+          <li><b>大きな RCT</b>：30分の PS 8 cmH<sub>2</sub>O と、2時間の T ピース。抜管の成功（主要評価項目）82.3% 対 74.0%、院内死亡（副次評価項目）10.4% 対 14.9%（Subirà 2019）。時間と方法を同時に変えたので、どちらの効果かは分からない（AARC）。</li>
+          <li><b>高リスクの患者</b>：969人で PS 8・PEEP 0 と T ピースを比べ、主要評価項目の28日間の人工呼吸なしの日数は 27日 対 27日（P=0.31）。24時間以内の抜管（副次評価項目）は 77.7% 対 72.2% と PS で多かった（Thille 2022）。最初の T ピースに失敗した患者で、補助の多い戦略のまとまりを比べた単施設の試験でも差はなかった（Mezidi 2024）。</li>
+          <li><b>日本</b>：SBT の設定を比べる推奨の行はない（J-SSCG 2020・ARDS 診療 GL 2021 は離脱プロトコルの推奨だけ）。3学会プロトコルは PS 5 以下まで。推奨ではないが、ARDS 診療 GL 2021 は「本邦では PEEP 5・PS 5 cmH<sub>2</sub>O で少なくとも30分の観察で抜管することが一般的」と書く。</li>
+        </ul>
+      </div>
+      <p class="derived">本書のまとめ：「補助なしが優れる」のは生理学的な忠実度の層で、アウトカムの層ではまだ支持されていない。PS 5〜8 は ATS/CHEST の推奨の値で、まったくの慣習ではない。</p>
+    </section>
+
+    <section class="sec" id="wipo">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Heart failure, COPD and obesity</span><span class="lg-secttl__jp">心不全・COPD・肥満と WIPO</span></div>
+      <p class="why"><b>なぜ</b>陽圧換気は、胸の中の圧を上げて左室を助けている。補助を外して強く吸うと、その助けがなくなる。<b>補助なしの SBT は、肺だけでなく心臓の予備力も試している</b>。</p>
+      <figure class="dgm" id="dgmWipo"><figcaption><b>補助を外すと、左室の負担が増える。受け止めきれないと WIPO になる</b><span>模式図。WIPO（weaning-induced pulmonary oedema：離脱で起きる肺水腫）は、補助を外して吸う力が増え、胸の中の圧が下がることで起きる。静脈還流（前負荷）の増加と、左室の経壁圧（実質的な後負荷）の上昇が関わり、近年は左室の拡張障害の寄与も言われている（本書）。重い COPD に心血管の病気を合わせもつ 15例では、陽圧換気から自発呼吸に変えると、経壁の肺動脈楔入圧が 8 から 25 mmHg に上がった（Lemaire 1988）</span></figcaption><ol class="dgm__l dgm__l--3" style="--dgm-n:3"><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="陽圧換気中の模式図。胸の中の圧が高く、心臓に戻る血液と左室の負担は抑えられている"><rect class="ch" x="10" y="20" width="140" height="128" rx="26"/><ellipse class="lung" cx="44" cy="76" rx="24" ry="40"/><ellipse class="lung" cx="116" cy="76" rx="24" ry="40"/><ellipse class="hrt" cx="80" cy="116" rx="20" ry="16"/><path class="thin" d="M4 84H10" marker-end="url(#dgmAs)"/><path class="thin" d="M156 84H150" marker-end="url(#dgmAs)"/><text x="80" y="14" class="m">陽圧</text></svg><b>陽圧で換気している</b><span>胸の中の圧が高い（内向きの矢印）</span><em class="dgm__chip" data-pre="起きること：">左室の負担は小さい</em><small>陽圧は左室を助ける</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="補助を外して強く吸ったときの模式図。胸の中が陰圧になり（外向きの矢印）、心臓に戻る血液が増え、左室が押し出す負担も増える（心臓が大きくなる）"><rect class="ch" x="10" y="20" width="140" height="128" rx="26"/><ellipse class="lung" cx="44" cy="76" rx="24" ry="40"/><ellipse class="lung" cx="116" cy="76" rx="24" ry="40"/><ellipse class="hrt" cx="80" cy="116" rx="25" ry="20"/><ellipse class="hrt0" cx="80" cy="116" rx="20" ry="16"/><path class="go" d="M12 84H3" marker-end="url(#dgmA)"/><path class="go" d="M148 84H157" marker-end="url(#dgmA)"/><text x="80" y="14" class="m">強く吸う（胸の中が陰圧）</text></svg><b>補助を外して強く吸う</b><span>胸の中が陰圧になる（外向きの矢印）</span><em class="dgm__chip" data-pre="起きること：">左室の負担が増える</em><small>戻る血液が増え、押し出す負担も増える</small></li><li class="dgm__c"><svg class="dgm__svg" viewBox="0 0 160 158" role="img" aria-label="WIPO の模式図。左室の充満圧が上がり、肺に水がたまる"><rect class="ch" x="10" y="20" width="140" height="128" rx="26"/><ellipse class="lung" cx="44" cy="76" rx="24" ry="40"/><ellipse class="lung" cx="116" cy="76" rx="24" ry="40"/><ellipse class="hrt" cx="80" cy="116" rx="20" ry="16"/><circle class="wet" cx="36" cy="92" r="3"/><circle class="wet" cx="48" cy="102" r="3"/><circle class="wet" cx="40" cy="80" r="3"/><circle class="wet" cx="124" cy="92" r="3"/><circle class="wet" cx="112" cy="102" r="3"/><circle class="wet" cx="120" cy="80" r="3"/><text x="80" y="14" class="m">肺に水がたまる</text></svg><b>受け止めきれない</b><span>左室の充満圧が上がる</span><em class="dgm__chip is-hot" data-pre="起きること：">肺水腫（WIPO）</em><small>COPD・構造的心疾患・肥満が危険因子（Liu 2016）</small></li></ol></figure>
+      <div class="box">
+        <h3>WIPO と補助を外すこと <span class="en">evidence</span></h3>
+        <ul class="kp">
+          <li><b>しくみ</b>：重い COPD に心血管の病気を合わせもつ 15例で、陽圧換気から自発呼吸に変えると、経壁の肺動脈楔入圧が 8 から 25 mmHg に上がった（Lemaire 1988）。WIPO は補助ありの SBT の短所ではなく、補助を外すことで起きる現象（本書）。</li>
+          <li><b>SBT の方法ごと</b>：634回の SBT で、WIPO は T ピース 15%、PEEP なしの PS 9%（p=0.002）、PEEP ありの PS 8%（T ピースとの差 p=0.072）（Shi 2025、観察研究のため因果は言えない）。難しい離脱の 14例では、T ピースの間に 11例で左室不全が起き、PS 7＋PEEP 5 では 11例が成功した（Cabello 2010）。</li>
+          <li><b>危険因子</b>：T ピースの SBT で、COPD（OR 8.7）・構造的心疾患（OR 4.5）・肥満（OR 3.6）が独立した危険因子（Liu 2016）。日本の3学会プロトコルも COPD・慢性呼吸不全・肥満・水分過多を再挿管の高リスク群の例に挙げる。</li>
+          <li><b>米国</b>：心不全では陽圧を外すと急性の心原性肺水腫が、auto-PEEP のある COPD では呼吸の努力の増加が起きうる。こうした人で PS つきの SBT が良いかは研究課題（AARC 2024、推奨ではない）。抜管後に NIV を使う人では、抜管後と同じ設定で SBT をするのは理にかなう（AARC）。</li>
+          <li><b>COPD の生理</b>：重い COPD の 7例で、外からの CPAP 15 cmH<sub>2</sub>O は auto-PEEP による負荷を減らし、吸気の仕事量を1分あたり 49.8% 減らした（Petrof 1990）。ただし GLOBAL WEAN では、COPD の増悪でも3つの方法がどれも抜管後の努力を再現した。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：体液と肺エコー</summary><div>
+        <ul class="kp">
+          <li><b>体液</b>：BNP をもとに離脱前の体液を減らすと、抜管成功までの時間は 42.4 時間 対 58.6 時間（P=0.034）と短く、効果は左室の収縮が落ちた患者で最も大きかった（Mekontso Dessap 2012）。日本の3学会プロトコルでは開始安全基準⑤の1つが体液で、「重篤な体液過剰を認めない」とだけ書き、数値はあえて示していない。</li>
+          <li><b>肺エコー</b>：前胸部の4点で、SBT の前後に B ラインが6本以上増えると、SBT に失敗した 33回の中で WIPO を見分ける感度 88%・特異度 88%（Ferré 2019、42例・62回の SBT）。離脱の失敗一般を予測する数字ではない。</li>
+          <li><b>日本の NPPV</b>：COPD を合併する患者では、離脱の支援として NPPV は有用（NPPV ガイドライン 改訂第2版 2015 CQ7、エビデンスレベル I・推奨度 B。COPD 以外での有用性は不明）。ここでの離脱支援は、主に COPD 増悪で挿管された患者を、SBT に失敗した例も含めて早めに抜管して NPPV に移すことで、抜管後にすでに起きた呼吸不全の治療の推奨ではない。</li>
+          <li><b>欧州の NIV</b>：高二酸化炭素性の呼吸不全では、離脱を早めるのに NIV を使うことを弱く勧める（ERS/ATS 2017、条件付き・中）。根拠は、主に COPD 増悪で SBT に失敗した患者を抜管してすぐ NIV に移したもので、抜管後にすでに起きた呼吸不全の治療の推奨ではない。低酸素性の呼吸不全には推奨を出さない。NIV に慣れた施設であることが前提。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <section class="sec" id="after">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Extubation and after</span><span class="lg-secttl__jp">抜管と抜管後</span></div>
+      <p class="why"><b>なぜ</b>SBT に合格しても、上気道の狭窄や、抜管後にゆっくり進む呼吸不全は SBT では見えない。<b>SBT に合格した人を、リスクで分けて備える</b>。</p>
+      <div class="box">
+        <h3>ガイドライン <span class="en">JP · US · EU</span></h3>
+        <ul class="kp">
+          <li><b>日本：リスクで3群に分ける</b>（3学会プロトコル）。超高リスク＝主に上気道の問題（上気道の手術後・両側反回神経麻痺・挿管困難の既往・カフリークテスト陽性など）で、必要に応じて抜管前のステロイドも考える。高リスク＝ゆっくり進む呼吸不全（本文の例は COPD・慢性呼吸不全・低栄養・肥満・水分過多など。フローチャートは咳嗽反射なし・頻回な吸引・SBT 失敗3回以上などのうち2つ以上）。どちらも予防的 NPPV の準備をする。抜管後1時間は15分ごとに観察。</li>
+          <li><b>日本：抜管後の予防</b>：通常の酸素療法より、予防的な NIV か HFNC を弱く勧める（J-SSCG 2020 CQ9-6、2B。対象は成人の敗血症で、急性呼吸不全で12時間以上の人工呼吸を要し SBT をクリアした患者。NIV と HFNC に優劣はつけない。リスク別の評価はしていない）。3学会プロトコルに HFNC の記載はない。</li>
+          <li><b>米国</b>：抜管失敗の高リスク（高二酸化炭素・COPD・うっ血性心不全など）で SBT に合格した人は、抜管直後から予防的 NIV（ATS/CHEST 2017、強い・中。マスクで換気できないなど、患者ごとの理由で選ばないこともある）。</li>
+          <li><b>欧州</b>：高リスクは予防的 NIV（ERS/ATS 2017、条件付き・低）、高リスクでない人には予防的 NIV を使わない（条件付き・非常に低）。抜管後にすでに起きた呼吸不全の治療には NIV を使わない（条件付き・低。ただし根拠の試験は COPD が約1割で、COPD の患者には当てはまらないかもしれないと GL 自身が注記）。手術以外で低〜中リスクは通常の酸素より HFNC、高リスクは禁忌がなければ HFNC より NIV（ERS 2022、条件付き・低／中）。術後は、低リスクで通常の酸素か HFNC、高リスクで HFNC か NIV（ERS 2022、条件付き・低）。</li>
+          <li><b>カフリークテスト</b>：日本は、長期挿管（48時間超）・女性・太い気管チューブ・挿管困難・外傷などの危険因子がはっきりある、または複数あるときに、カフリークテストなどで評価することが望ましいとする。特異度が高くないので、抜管の必須項目ではない（3学会。110 mL 以下か変化率 10% 以下で陽性）。米国は抜管後喘鳴の高リスク（外傷性の挿管・6日を超える挿管・太いチューブ・女性・計画外抜管後の再挿管）で行い（条件付き・非常に低）、不合格ならステロイドを抜管の4時間以上前に（条件付き・中）。ステロイドのあとに再検は要らない。</li>
+        </ul>
+      </div>
+      <details class="more"><summary>くわしく：HFNC を使う SBT（挿管中のチューブから流す）</summary><div>
+        <ul class="kp">
+          <li><b>何のことか</b>：SBT の間、気管チューブから高流量の酸素を流す方法。抜管後に鼻から使う HFNC とは別。</li>
+          <li><b>メタ解析</b>：再挿管は、T ピースと比べて少なかった（Ippolito 2024：RR 0.23、95% 信用区間 0.09〜0.51、中等度の質。著者は試験が少ないので慎重に解釈すべきとする）。Burns 2024 では T ピースとの直接比較で RR 0.37（0.21〜0.66）、PS と HFNC の比較で再挿管 RR 2.84（1.61〜5.03）。再挿管のデータは3試験・482人で、1試験が大部分を占める。CPAP と直接比べた試験はない。</li>
+          <li><b>ガイドライン</b>：日本・米国とも、SBT 中の HFNC の推奨の行はない（AARC 2024 にも記載なし）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <section class="sec" id="quiz">
+      <div class="lg-secttl"><span class="lg-secttl__en" lang="en">Think</span><span class="lg-secttl__jp">考えてみる</span></div>
+      <p class="lede">答えを開く前に、自分の言葉で説明してみてください。教えるときの問いにも使えます（症例は架空）。</p>
+      <details class="more qa"><summary><b>Q1</b>敗血症性ショックから回復中の人工呼吸の患者。ノルアドレナリンは 0.08 µg/kg/min。ほかは落ち着いている。今日 SBT をしてよいか？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：3学会プロトコルの SBT 開始安全基準は NAD ≦0.05 µg/kg/min なので、まだ満たさない。原因を探して対策し、翌日また評価する。ただし基準は手順書の線で、推奨の強さはない。</li>
+          <li><b>国際</b>：PROMIZING の手順では、0.1 以下なら離脱の評価（CPAP 0 の2分・SBT）に進む。回復期に少量のノルアドレナリンを使ったまま離脱・抜管しても、再挿管は増えなかったという観察研究がある（Teixeira 2008・De Jong 2025）。</li>
+          <li><b>教えるポイント</b>：0.05 も 0.1 も「どこで線を引いたか」で、再挿管の境目を示した値ではない。施設のプロトコルの線を決めるときの議論の材料にする（4章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q2</b>研修医が「補助なしの SBT のほうが抜管後に近いから、全員 T ピースで2時間やるべきだ」と言う。どう答える？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：3学会プロトコルは CPAP ≦5（PS ≦5）か T ピースで30分（120分以上は続けない）。どちらを選ぶかの推奨はない。</li>
+          <li><b>米国</b>：初回 SBT は圧補助 5〜8 を勧める（ATS/CHEST 2017、条件付き・中）。AARC 2024 は PS 8 以下はあってもなくてもよい。抜管の成功は PS のほうが多い（Burns 2024、確実性 高）。時間は 30分と120分で差がない（Esteban 1999）。</li>
+          <li><b>教えるポイント</b>：「抜管後に近い」は生理学の層、「転帰が良い」はアウトカムの層。アウトカムの層では PS が同等以上で、補助なしのほうが良いという根拠はない。2時間にする根拠もない（3・5章）。</li>
+        </ul>
+      </div></details>
+      <details class="more qa"><summary><b>Q3</b>COPD と心不全のある患者。PS 5・PEEP 5 の SBT に30分合格して抜管したが、数時間後に呼吸が苦しくなった。何が起きたと考える？次の SBT と抜管はどうする？</summary><div>
+        <ul class="kp">
+          <li><b>日本</b>：COPD・慢性呼吸不全・水分過多は再挿管の高リスク群の例で、抜管前に予防的 NPPV の準備をする（3学会）。抜管後の予防的 NIV か HFNC を弱く勧める（J-SSCG 2020 CQ9-6、2B、敗血症）。NPPV GL 2015 CQ7（推奨度 B）は、主に COPD 増悪の患者を早めに抜管して NPPV に移す「離脱支援」の推奨で、抜管後にすでに起きた呼吸不全の治療を勧めたものではない。</li>
+          <li><b>米国・欧州</b>：高リスクは抜管直後から予防的 NIV（ATS/CHEST 2017 強い・中／ERS/ATS 2017 条件付き・低）。抜管後にすでに起きた呼吸不全の治療には NIV を使わない（ERS/ATS 2017、条件付き・低）。ただし根拠の試験は COPD が約1割で、COPD の患者には当てはまらないかもしれないと GL 自身が注記している。高二酸化炭素性の呼吸不全では、挿管中の患者を（SBT に失敗した例も含めて）早めに抜管して NIV に移すことを弱く勧める（ERS/ATS 2017、条件付き・中）が、抜管後にすでに起きた呼吸不全の治療の推奨ではない。こうした人で PS つきの SBT が良いかは研究課題（AARC 2024）。</li>
+          <li><b>教えるポイント</b>：補助つきの SBT は負荷を小さく見積もり、抜管で初めて WIPO や auto-PEEP の負荷が出ることがある。体液を見直し、次は抜管後の負荷に近い条件で試すか、抜管後の NIV の設定で試すかをチームで考える（5・6・7章）。</li>
+        </ul>
+      </div></details>
+    </section>
+
+    <div class="source-note" id="ref">
+      <h3>出典と、確認した版</h3>
+      <ol>
+        <li>日本集中治療医学会・日本呼吸療法医学会・日本クリティカルケア看護学会. 人工呼吸器離脱に関する3学会合同プロトコル（2015年2月28日）。本文・フローチャートと基準一覧・パブリックコメントの Q&amp;A（日本集中治療医学会のサイトで公開）</li>
+        <li>日本集中治療医学会・日本救急医学会. 日本版敗血症診療ガイドライン 2020（J-SSCG 2020）. 日本集中治療医学会雑誌 2021;28 Suppl（CQ9-5・9-6・10-3）。J-SSCG 2024（日本集中治療医学会雑誌 2024;31 Suppl 2）には人工呼吸器離脱・SBT・抜管後の呼吸補助の CQ がない</li>
+        <li>3学会合同 ARDS 診療ガイドライン2021作成委員会. ARDS 診療ガイドライン 2021. 日本集中治療医学会雑誌 2022;29:295-332（CQ27）</li>
+        <li>日本集中治療医学会 J-PAD ガイドライン作成委員会. 日本版・集中治療室における成人重症患者に対する痛み・不穏・せん妄管理のための臨床ガイドライン（J-PAD）2014. 日本集中治療医学会雑誌 2014;21:539-79（CQ12）</li>
+        <li>日本呼吸器学会 NPPV ガイドライン作成委員会. NPPV（非侵襲的陽圧換気療法）ガイドライン 改訂第2版（2015）（CQ7）</li>
+        <li>ノルアドレナリン・ドパミン・ドブタミンの量（µg/kg/min）は、3学会合同プロトコル（2015）の基準の線と研究の対象の範囲で、用量の推奨ではない。用量は PMDA の添付文書で確かめる</li>
+        <li>Schmidt GA et al. Liberation from mechanical ventilation in critically ill adults: executive summary of an official ATS/CHEST clinical practice guideline. Am J Respir Crit Care Med 2017;195:115-9（PMID 27762608）／Ouellette DR et al. Chest 2017;151:166-80（PMID 27818331）／Girard TD et al. Am J Respir Crit Care Med 2017;195:120-33（PMID 27762595）</li>
+        <li>Roberts KJ et al. AARC Clinical Practice Guideline: spontaneous breathing trials for liberation from adult mechanical ventilation. Respir Care 2024;69:891-901（PMID 38443142）</li>
+        <li>Rochwerg B et al. Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. Eur Respir J 2017;50:1602426（PMID 28860265）</li>
+        <li>Oczkowski S et al. ERS clinical practice guidelines: high-flow nasal cannula in acute respiratory failure. Eur Respir J 2022;59:2101574（PMID 34649974）</li>
+        <li>Choosing Wisely Canada. Critical Care（Canadian Critical Care Society ほか）項目3（2024年8月更新のページで確認）／Halpern SD et al. Am J Respir Crit Care Med 2014;190:818-26（米国 Critical Care Societies Collaborative）／Zimmerman JJ et al. Choosing Wisely for Critical Care: The Next Five. Crit Care Med 2021;49:472-81（PMID 33555779。項目2は SCCM・ABIM の1枚の配布資料で確認）</li>
+        <li>Esteban A et al. N Engl J Med 1995;332:345-50（PMID 7823995）／Brochard L et al. Am J Respir Crit Care Med 1994;150:896-903（PMID 7921460）</li>
+        <li>Esteban A et al. Am J Respir Crit Care Med 1999;159:512-8（PMID 9927366）／Perren A et al. Intensive Care Med 2002;28:1058-63（PMID 12185425）</li>
+        <li>Burns KEA et al. Ventilator weaning and discontinuation practices for critically ill patients. JAMA 2021;325:1173-84（PMID 33755077）</li>
+        <li>Pham T et al. Weaning from mechanical ventilation in intensive care units across 50 countries（WEAN SAFE）. Lancet Respir Med 2023;11:465-76（PMID 36693401）</li>
+        <li>Brault C et al. The PROMIZING trial enrollment algorithm for early identification of patients ready for unassisted breathing. Crit Care 2022;26:188（PMID 35739553）／Bosma KJ et al. N Engl J Med 2025;393:1088-103（PMID 40513024）</li>
+        <li>Teixeira C et al. Anaesth Intensive Care 2008;36:385-90（PMID 18564800）／De Jong A et al. Intensive Care Med 2025;51:2341-53（PMID 40768069）</li>
+        <li>Capdevila M et al. The GLOBAL WEAN study. Intensive Care Med 2024;50:2083-93（PMID 39453494）／Sklar MC et al. Am J Respir Crit Care Med 2017;195:1477-85（PMID 27768396）／Straus C et al. Am J Respir Crit Care Med 1998;157:23-30（PMID 9445274）／Mahul M et al. Crit Care 2016;20:346（PMID 27784322）</li>
+        <li>Burns KEA et al. Comparative effectiveness of alternative spontaneous breathing trial techniques: a systematic review and network meta-analysis. Crit Care 2024;28:194（PMID 38849936）／Ippolito M et al. Chest 2024;166:1020-34（PMID 38964674）</li>
+        <li>Subirà C et al. JAMA 2019;321:2175-82（PMID 31184740）／Thille AW et al. N Engl J Med 2022;387:1843-54（PMID 36286317）／Mezidi M et al. Ann Intensive Care 2024;14:59（PMID 38630372）</li>
+        <li>Lemaire F et al. Anesthesiology 1988;69:171-9（PMID 3044189）／Shi R et al. Crit Care 2025;29:140（PMID 40165223）／Cabello B et al. Intensive Care Med 2010;36:1171-9（PMID 20352189）／Liu J et al. Crit Care 2016;20:369（PMID 27836002）</li>
+        <li>Petrof BJ et al. Am Rev Respir Dis 1990;141:281-9（PMID 2405757）／Mekontso Dessap A et al. Am J Respir Crit Care Med 2012;186:1256-63（PMID 22997204）／Ferré A et al. Intensive Care Med 2019;45:601-8（PMID 30863935）</li>
+        <li>太田啓介. Less is More 考える集中治療 Ver.2.0. 金芳堂（気道・呼吸の章 SBT）</li>
+      </ol>
+      <p>内容は 2026年11月に、上の版で確認しました。本書の記載は「本書」と書いて区別しています。</p>
+    </div>
+  </div>
+</main>
+
+<div id="lg-footer"></div>
+<script src="../assets/lounge.js"></script>
+<script src="../assets/tocbar.js"></script>
+<script>
+(function () {
+  "use strict";
+  Array.prototype.forEach.call(document.querySelectorAll(".ex .copybtn"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.closest(".ex").querySelector("pre").textContent, o = b.textContent;
+      var done = function () { b.textContent = "コピーしました"; b.classList.add("is-done"); setTimeout(function () { b.textContent = o; b.classList.remove("is-done"); }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(done, fb); } else fb();
+      function fb() {
+        var a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+        document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(a); if (ok) done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
